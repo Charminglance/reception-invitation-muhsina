@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
   <script>document.documentElement.classList.add('js');</script>
   <noscript><style>.foyer-stage{display:none!important}body.is-locked{overflow:auto!important}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -97,28 +97,28 @@
           <img src="assets/fanous-lantern.svg" alt="">
         </div>
 
-        <div class="hero-left__top">
+        <div class="hero-left__top" data-hero-step="1">
           <p class="hero-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <p class="hero-bismillah-en">In the name of Allah, the most Gracious and the most Merciful</p>
         </div>
 
         <div class="hero-left__core">
-          <p class="hero-kicker">Cordially inviting you to the</p>
-          <h1 class="hero-script foil-maroon">Reception</h1>
+          <p class="hero-kicker" data-hero-step="2">Cordially inviting you to the</p>
+          <h1 class="hero-script foil-maroon" data-hero-step="3" data-parallax="-0.04">Reception</h1>
 
-          <div class="hero-names">
+          <div class="hero-names" data-hero-step="4">
             <span class="hero-name">Aqheel Ahamed</span>
             <span class="hero-and" aria-hidden="true">&amp;</span>
             <span class="hero-name">Muhsina</span>
           </div>
 
-          <div class="hero-date-plaque" data-parallax="-0.03">
+          <div class="hero-date-plaque" data-hero-step="5" data-parallax="-0.025">
             <p class="hero-date-main">Tuesday, <strong>29</strong> December 2026</p>
             <p class="hero-date-sub">11:00 am at The Vaz Arena, Nilambur</p>
             <p class="hero-date-hijri">20 Rajab 1448 AH</p>
           </div>
 
-          <div class="hero-actions">
+          <div class="hero-actions" data-hero-step="6">
             <a class="cartouche-btn cartouche-btn--maroon" href="#celebration">
               <span class="cartouche-btn__inner">Venue &amp; schedule</span>
             </a>
@@ -181,13 +181,13 @@
           <img src="assets/zardosi-corner.webp" alt="">
         </div>
 
-        <div class="manuscript__sheet" data-reveal data-parallax="-0.02">
-          <p class="manuscript__ref" id="verse-ref">Surah Al-Furqan, 25:74</p>
-          <p class="manuscript__arabic" lang="ar" dir="rtl">
+        <div class="manuscript__sheet" data-anim="rise" data-parallax="-0.02">
+          <p class="manuscript__ref" id="verse-ref" data-anim="rise" style="--d:60ms">Surah Al-Furqan, 25:74</p>
+          <p class="manuscript__arabic" lang="ar" dir="rtl" data-anim="bloom" style="--d:140ms">
             رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
           </p>
-          <img class="manuscript__divider" src="assets/zardosi-divider.webp" alt="" aria-hidden="true">
-          <p class="manuscript__translation">
+          <img class="manuscript__divider" src="assets/zardosi-divider.webp" alt="" aria-hidden="true" data-anim="draw" style="--d:220ms">
+          <p class="manuscript__translation" data-anim="rise" style="--d:280ms">
             “Our Lord, grant us from among our spouses and offspring comfort to our eyes, and make us an example for the righteous.”
           </p>
         </div>
@@ -199,31 +199,31 @@
       <!-- 3. Soft-Arched Family Plaques -->
       <section class="houses" id="families" aria-labelledby="houses-title">
         <div class="container">
-          <div class="houses__intro" data-reveal>
-            <p class="label-quiet">With the blessings of both families</p>
-            <h2 class="display-serif" id="houses-title">Two Houses, One Celebration</h2>
+          <div class="houses__intro">
+            <p class="label-quiet" data-anim="rise">With the blessings of both families</p>
+            <h2 class="display-serif" id="houses-title" data-anim="unveil" style="--d:90ms">Two Houses, One Celebration</h2>
           </div>
 
           <div class="houses__grid">
-            <article class="house-card" data-reveal data-parallax="-0.03">
-              <div class="floral-float house-card__corner house-card__corner--bl" aria-hidden="true" data-parallax="-0.07">
+            <article class="house-card" data-anim="glide-l" data-parallax="-0.025">
+              <div class="floral-float house-card__corner house-card__corner--bl" aria-hidden="true" data-parallax="-0.06">
                 <img src="assets/zardosi-corner.webp" alt="">
               </div>
               <p class="house__role">The groom’s family</p>
               <h3 class="house__name">Aqheel Ahamed</h3>
-              <div class="house__rule" aria-hidden="true"></div>
+              <div class="house__rule" aria-hidden="true" data-anim="draw" style="--d:180ms"></div>
               <p class="house__rel">Son of</p>
               <p class="house__parents">Mr. Abdul Rahim &amp; Mrs. Zeenath</p>
               <p class="house__home">Thalappil House, Nilambur R.S, Malappuram</p>
             </article>
 
-            <article class="house-card" data-reveal data-parallax="0.03">
-              <div class="floral-float house-card__corner house-card__corner--br" aria-hidden="true" data-parallax="-0.07">
+            <article class="house-card" data-anim="glide-r" style="--d:120ms" data-parallax="0.025">
+              <div class="floral-float house-card__corner house-card__corner--br" aria-hidden="true" data-parallax="-0.06">
                 <img src="assets/zardosi-corner.webp" alt="">
               </div>
               <p class="house__role">The bride’s family</p>
               <h3 class="house__name">Muhsina</h3>
-              <div class="house__rule" aria-hidden="true"></div>
+              <div class="house__rule" aria-hidden="true" data-anim="draw" style="--d:240ms"></div>
               <p class="house__rel">Daughter of</p>
               <p class="house__parents">Mr. Sidheek &amp; Mrs. Safiya</p>
               <p class="house__home">Koppath House, Thrithala, Palakkad</p>
@@ -234,10 +234,10 @@
         <!-- Scalloped palace arch transition into Sharing Happiness maroon band -->
         <div class="arch-frieze arch-frieze--to-maroon" aria-hidden="true"></div>
 
-        <div class="sharing-strip" data-reveal>
-          <img class="sharing-strip__vine" src="assets/zardosi-divider.webp" alt="" aria-hidden="true" data-parallax="-0.04">
-          <p class="sharing-strip__kicker">Sharing happiness</p>
-          <div class="sharing-strip__names">
+        <div class="sharing-strip">
+          <img class="sharing-strip__vine" src="assets/zardosi-divider.webp" alt="" aria-hidden="true" data-anim="draw" data-parallax="-0.03">
+          <p class="sharing-strip__kicker" data-anim="rise" style="--d:80ms">Sharing happiness</p>
+          <div class="sharing-strip__names" data-anim="bloom" style="--d:160ms">
             <span>Sherin &amp; Shaefiq</span>
             <span>Shameem &amp; Ansar</span>
           </div>
@@ -251,25 +251,25 @@
       <section class="celebration" id="celebration" aria-labelledby="celebration-title">
         <div class="celebration__lattice" aria-hidden="true"></div>
         <div class="container">
-          <div class="celebration__head" data-reveal>
-            <p class="label-quiet label-quiet--gold">Order of the day</p>
-            <h2 class="display-serif display-serif--light" id="celebration-title">The Reception</h2>
+          <div class="celebration__head">
+            <p class="label-quiet label-quiet--gold" data-anim="rise">Order of the day</p>
+            <h2 class="display-serif display-serif--light" id="celebration-title" data-anim="unveil" style="--d:90ms">The Reception</h2>
           </div>
 
-          <ol class="timeline" data-reveal>
-            <li class="timeline__item">
+          <ol class="timeline">
+            <li class="timeline__item" data-anim="rise" style="--d:60ms">
               <span class="timeline__node" aria-hidden="true"></span>
               <span class="timeline__time">11:00 am</span>
               <strong class="timeline__title">Arrival &amp; welcome</strong>
               <p class="timeline__desc">Doors open at The Vaz Arena with warm hospitality and greetings.</p>
             </li>
-            <li class="timeline__item">
+            <li class="timeline__item" data-anim="rise" style="--d:160ms">
               <span class="timeline__node" aria-hidden="true"></span>
               <span class="timeline__time">11:30 am</span>
               <strong class="timeline__title">Couple’s reception</strong>
               <p class="timeline__desc">Celebrating Aqheel Ahamed &amp; Muhsina with family and well-wishers.</p>
             </li>
-            <li class="timeline__item">
+            <li class="timeline__item" data-anim="rise" style="--d:260ms">
               <span class="timeline__node" aria-hidden="true"></span>
               <span class="timeline__time">12:30 pm</span>
               <strong class="timeline__title">Walima feast</strong>
@@ -278,13 +278,13 @@
           </ol>
 
           <div class="venue-split">
-            <div class="venue-info" data-reveal>
-              <p class="label-quiet label-quiet--gold">The venue</p>
-              <h3 class="venue-name">The Vaz Arena</h3>
-              <p class="venue-place">Vadapuram, Nilambur</p>
-              <p class="venue-meta">Tuesday, 29 December 2026 (20 Rajab 1448 AH)<br>Ceremony begins at 11:00 am IST</p>
+            <div class="venue-info">
+              <p class="label-quiet label-quiet--gold" data-anim="rise">The venue</p>
+              <h3 class="venue-name" data-anim="unveil" style="--d:80ms">The Vaz Arena</h3>
+              <p class="venue-place" data-anim="rise" style="--d:140ms">Vadapuram, Nilambur</p>
+              <p class="venue-meta" data-anim="rise" style="--d:200ms">Tuesday, 29 December 2026 (20 Rajab 1448 AH)<br>Ceremony begins at 11:00 am IST</p>
 
-              <div class="venue-btns">
+              <div class="venue-btns" data-anim="rise" style="--d:260ms">
                 <a class="cartouche-btn cartouche-btn--gold-fill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Vaz%20Arena%2C%20Vadapuram%2C%20Nilambur">
                   <span class="cartouche-btn__inner">Get directions</span>
                 </a>
@@ -297,7 +297,7 @@
               </div>
             </div>
 
-            <div class="venue-map-frame" data-reveal>
+            <div class="venue-map-frame" data-anim="bloom" style="--d:160ms">
               <div class="venue-map-frame__clip">
                 <iframe
                   title="Map showing The Vaz Arena, Vadapuram, Nilambur"
@@ -321,32 +321,32 @@
         </div>
 
         <div class="container countdown__inner">
-          <div class="countdown__head" data-reveal>
-            <p class="label-quiet">Until we gather</p>
-            <h2 class="display-serif" id="countdown-title">Counting Down</h2>
+          <div class="countdown__head">
+            <p class="label-quiet" data-anim="rise">Until we gather</p>
+            <h2 class="display-serif" id="countdown-title" data-anim="unveil" style="--d:90ms">Counting Down</h2>
           </div>
 
-          <div class="dial-row" id="countdown-grid" role="timer" aria-label="Time remaining until the Reception" data-reveal>
-            <div class="dial-tile" data-parallax="-0.03">
+          <div class="dial-row" id="countdown-grid" role="timer" aria-label="Time remaining until the Reception">
+            <div class="dial-tile" data-anim="rise" style="--d:60ms" data-parallax="-0.02">
               <strong data-unit="days">00</strong>
               <span>Days</span>
             </div>
-            <div class="dial-tile" data-parallax="0.02">
+            <div class="dial-tile" data-anim="rise" style="--d:130ms" data-parallax="0.015">
               <strong data-unit="hours">00</strong>
               <span>Hours</span>
             </div>
-            <div class="dial-tile" data-parallax="-0.02">
+            <div class="dial-tile" data-anim="rise" style="--d:200ms" data-parallax="-0.015">
               <strong data-unit="minutes">00</strong>
               <span>Minutes</span>
             </div>
-            <div class="dial-tile" data-parallax="0.03">
+            <div class="dial-tile" data-anim="rise" style="--d:270ms" data-parallax="0.02">
               <strong data-unit="seconds">00</strong>
               <span>Seconds</span>
             </div>
           </div>
 
           <p class="countdown-done" id="countdown-done" hidden>Alhamdulillah, the celebration day has arrived.</p>
-          <p class="countdown__note">Tuesday, 29 December 2026 at 11:00 am IST</p>
+          <p class="countdown__note" data-anim="rise" style="--d:240ms">Tuesday, 29 December 2026 at 11:00 am IST</p>
         </div>
       </section>
 
@@ -360,16 +360,16 @@
           <img class="dua-spray" src="assets/zardosi-spray.webp" alt="">
         </div>
 
-        <div class="container dua-box" data-reveal>
+        <div class="container dua-box">
           <div class="lantern-rig dua-lantern" aria-hidden="true">
             <span class="lantern-rig__halo"></span>
             <img src="assets/fanous-lantern.svg" alt="">
           </div>
-          <p class="label-quiet label-quiet--gold">A prayer for the couple</p>
-          <h2 class="dua-arabic" id="dua-title" lang="ar" dir="rtl">
+          <p class="label-quiet label-quiet--gold" data-anim="rise">A prayer for the couple</p>
+          <h2 class="dua-arabic" id="dua-title" lang="ar" dir="rtl" data-anim="bloom" style="--d:110ms">
             بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
           </h2>
-          <p class="dua-meaning">
+          <p class="dua-meaning" data-anim="rise" style="--d:220ms">
             “May Allah bless you, and shower His blessings upon you, and join you together in goodness.”
           </p>
         </div>
@@ -403,6 +403,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script></script>
 </body>
 </html>

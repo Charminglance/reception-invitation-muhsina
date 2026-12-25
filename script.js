@@ -216,6 +216,7 @@
   function clearTimers() { while (timers.length) clearTimeout(timers.pop()); }
   function unlock() {
     body.classList.remove('is-locked');
+    body.classList.add('is-entered');
     if (page) page.removeAttribute('inert');
     if (foyer) foyer.setAttribute('aria-hidden', 'true');
   }
@@ -241,6 +242,7 @@
     foyer.classList.remove('is-open', 'is-done');
     foyer.hidden = false;
     foyer.removeAttribute('aria-hidden');
+    body.classList.remove('is-entered');
     body.classList.add('is-locked');
     if (page) page.setAttribute('inert', '');
   }
@@ -299,17 +301,17 @@
   }, { passive: true });
   updateScroll();
 
-  /* ---------- Soft Reveals ---------- */
-  var reveals = document.querySelectorAll('[data-reveal]');
+  /* ---------- Choreographed Text, Title & Card Scroll Reveals ---------- */
+  var animEls = document.querySelectorAll('[data-anim]');
   if (reduceMotion || !('IntersectionObserver' in window)) {
-    reveals.forEach(function (el) { el.classList.add('is-in'); });
+    animEls.forEach(function (el) { el.classList.add('is-in'); });
   } else {
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); obs.unobserve(en.target); }
       });
-    }, { threshold: 0.02, rootMargin: '0px 0px 90px 0px' });
-    reveals.forEach(function (el) { obs.observe(el); });
+    }, { threshold: 0.04, rootMargin: '0px 0px 40px 0px' });
+    animEls.forEach(function (el) { obs.observe(el); });
   }
 
   /* ---------- Countdown (29 Dec 2026, 11:00 AM IST = 05:30 UTC) ---------- */
