@@ -1,14 +1,20 @@
-# Digital Reception (Walima) Invitation — Aqheel Ahamed & Muhsina
+# Reception Invitation — Aqheel Ahamed & Muhsina
 
-An original editorial champagne-silk, oxblood-maroon velvet, and antique-brass Walima Reception web invitation — featuring a palace foyer curtain reveal, 55/45 split hero with an arched *jharokha* panel, illuminated manuscript verse, numbered *Two Houses* diptych, *Order of the Day* celebration timeline, panoramic clock-ledger countdown, candlelight blessing moment, and asymmetrical colophon footer.
+Static web invitation for the wedding reception (Walima) of Aqheel Ahamed and Muhsina on **Tuesday, 29 December 2026** (20 Rajab 1448 AH) at **11:00 AM**, The Vaz Arena, Vadapuram, Nilambur.
 
-## Features
+## Built With
 
-- **Palace Foyer Opening:** Pleated oxblood-maroon velvet drapes with a centered keyhole cream folio, swaying brass fanous lantern, and smooth curtain-parting reveal.
-- **55/45 Editorial Split Hero:** Sunlit champagne typographic poster (`Reception`, `Aqheel Ahamed & Muhsina`, 3-column Date / Time / Hijri ledger) paired with a full-bleed maroon velvet *jharokha* arch housing glowing fanous lanterns, a rotating 12-point Islamic Khatam brass wheel, and wine-maroon zardosi embroidery.
-- **Order of the Day & Venue:** Horizontal Reception schedule (`11:00 AM` Arrival, `11:30 AM` Couple's Reception, `12:30 PM` Walima Feast), double-framed Google Maps embed for *The Vaz Arena, Vadapuram, Nilambur*, directions link, `.ics` calendar download, and copy address button.
-- **Two Houses & Sharing Happiness:** Architectural `01 / 02` diptych honoring both families and an oxblood velvet strip highlighting *Sherin & Shaefiq* and *Shameem & Ansar*.
-- **Clock-Ledger Countdown & Candlelight Blessing:** Panoramic countdown timer over a subtle rotating Khatam watermark and an interactive **Say Ameen** golden ember burst, plus looping background audio with auto-pause on tab hide.
+Plain HTML, CSS, and JavaScript. No frameworks or build step.
+
+## Files
+
+```text
+index.html   Page markup and opening screen
+styles.css   Colors, typography, layout, and animations
+script.js    Opening curtain, music fade, countdown, calendar (.ics), and share buttons
+song.mp3     Background audio
+assets/      Lantern SVG, geometric wheel SVG, favicon, and maroon/gold floral WebPs
+```
 
 ## Run Locally
 
@@ -17,3 +23,10 @@ python -m http.server 5501
 ```
 
 Open `http://localhost:5501`.
+
+## Updating Details
+
+- **Text, dates, and map link:** Edit `index.html`.
+- **Colors and fonts:** Edit the `:root` variables at the top of `styles.css`.
+- **Countdown, calendar file, and share text:** Edit `script.js`.
+- **Music:** Replace `song.mp3`.
