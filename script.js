@@ -1,9 +1,5 @@
 /* =====================================================================
-   Aqheel Ahamed & Muhsina — Reception JS
-   - Palace foyer crushed-velvet curtain reveal
-   - Soft chandelier bokeh & velvety petals (no harsh dot explosions)
-   - GPU-safe scroll parallax + floral depth drift + scroll-geared Khatam wheel
-   - Smooth audio fade, live countdown, ICS calendar & share utilities
+   Aqheel Ahamed & Muhsina — Illuminated Velvet Tapestry JS
    ===================================================================== */
 (function () {
   'use strict';
@@ -12,7 +8,7 @@
   var page = document.getElementById('page');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Smooth Audio Fade ---------- */
+  /* ---------- Audio ---------- */
   var music = document.getElementById('bgMusic');
   var musicToggle = document.getElementById('musicToggle');
   var musicLabel = document.getElementById('musicToggleLabel');
@@ -89,16 +85,16 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3200);
   }
 
-  /* ---------- Soft Chandelier Bokeh & Velvety Wine-Maroon Petals ---------- */
+  /* ---------- Soft Chandelier Bokeh & Velvety Petals ---------- */
   var canvas = document.getElementById('ambientCanvas');
   var ctx = canvas && !reduceMotion ? canvas.getContext('2d') : null;
   var vw = innerWidth, vh = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
   var motes = [];
-  var scrollWind = 0;
+  var wind = 0;
 
   var PETALS = [
-    { fill: '#6B0E20', hi: '#A4233C' },
-    { fill: '#4A0714', hi: '#82142B' },
+    { fill: '#680D1F', hi: '#A4233C' },
+    { fill: '#430612', hi: '#82142B' },
     { fill: '#E8C574', hi: '#FFF3CC' }
   ];
 
@@ -113,14 +109,13 @@
   }
 
   function makeMote(randY) {
-    var isBokeh = Math.random() < 0.45;
-    if (isBokeh) {
+    if (Math.random() < 0.5) {
       return {
         kind: 'bokeh',
         x: Math.random() * vw,
         y: randY ? Math.random() * vh : vh + 24,
         r: 4 + Math.random() * 14,
-        vy: -(0.12 + Math.random() * 0.25),
+        vy: -(0.12 + Math.random() * 0.24),
         vx: (Math.random() - 0.5) * 0.16,
         phase: Math.random() * Math.PI * 2,
         alpha: 0.08 + Math.random() * 0.16
@@ -132,7 +127,7 @@
       x: Math.random() * vw,
       y: randY ? Math.random() * vh : -20,
       size: 5 + Math.random() * 7.5,
-      vy: 0.36 + Math.random() * 0.62,
+      vy: 0.36 + Math.random() * 0.6,
       swayAmp: 0.45 + Math.random() * 0.85,
       swayFreq: 0.008 + Math.random() * 0.011,
       phase: Math.random() * Math.PI * 2,
@@ -142,59 +137,54 @@
       vtilt: 0.016 + Math.random() * 0.022,
       fill: pal.fill,
       hi: pal.hi,
-      alpha: 0.42 + Math.random() * 0.32
+      alpha: 0.42 + Math.random() * 0.3
     };
-  }
-
-  function drawPetal(p) {
-    var s = p.size;
-    var scaleY = 0.36 + Math.abs(Math.cos(p.tilt)) * 0.64;
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    ctx.scale(1, scaleY);
-    ctx.globalAlpha = p.alpha;
-    var g = ctx.createRadialGradient(-s * 0.2, -s * 0.2, 0.5, 0, 0, s);
-    g.addColorStop(0, p.hi);
-    g.addColorStop(1, p.fill);
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(0, -s);
-    ctx.bezierCurveTo(s * 0.85, -s * 0.65, s * 0.9, s * 0.55, 0, s * 0.95);
-    ctx.bezierCurveTo(-s * 0.9, s * 0.55, -s * 0.85, -s * 0.65, 0, -s);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
   }
 
   var t = 0;
   function render() {
     if (!ctx) return;
     t++;
-    scrollWind *= 0.92;
+    wind *= 0.92;
     ctx.clearRect(0, 0, vw, vh);
     for (var i = 0; i < motes.length; i++) {
       var m = motes[i];
       if (m.kind === 'bokeh') {
-        m.x += m.vx + Math.sin(t * 0.01 + m.phase) * 0.2 + scrollWind * 0.22;
+        m.x += m.vx + Math.sin(t * 0.01 + m.phase) * 0.2 + wind * 0.22;
         m.y += m.vy;
         if (m.y < -30) motes[i] = makeMote(false);
         var grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
         grad.addColorStop(0, 'rgba(255, 232, 168, ' + (m.alpha * (0.65 + Math.sin(t * 0.03 + m.phase) * 0.35)).toFixed(3) + ')');
-        grad.addColorStop(1, 'rgba(236, 206, 131, 0)');
+        grad.addColorStop(1, 'rgba(240, 210, 132, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        m.x += Math.sin(t * m.swayFreq + m.phase) * m.swayAmp + scrollWind * 0.4;
-        m.y += m.vy + Math.abs(scrollWind) * 0.07;
-        m.rot += m.vrot + scrollWind * 0.005;
+        m.x += Math.sin(t * m.swayFreq + m.phase) * m.swayAmp + wind * 0.4;
+        m.y += m.vy + Math.abs(wind) * 0.07;
+        m.rot += m.vrot + wind * 0.005;
         m.tilt += m.vtilt;
         if (m.y > vh + 24) motes[i] = makeMote(false);
         if (m.x < -24) m.x = vw + 18;
         if (m.x > vw + 24) m.x = -18;
-        drawPetal(m);
+        var sy = 0.36 + Math.abs(Math.cos(m.tilt)) * 0.64;
+        ctx.save();
+        ctx.translate(m.x, m.y);
+        ctx.rotate(m.rot);
+        ctx.scale(1, sy);
+        ctx.globalAlpha = m.alpha;
+        var g = ctx.createRadialGradient(-m.size * 0.2, -m.size * 0.2, 0.5, 0, 0, m.size);
+        g.addColorStop(0, m.hi);
+        g.addColorStop(1, m.fill);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, -m.size);
+        ctx.bezierCurveTo(m.size * 0.85, -m.size * 0.65, m.size * 0.9, m.size * 0.55, 0, m.size * 0.95);
+        ctx.bezierCurveTo(-m.size * 0.9, m.size * 0.55, -m.size * 0.85, -m.size * 0.65, 0, -m.size);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
       }
     }
     requestAnimationFrame(render);
@@ -207,7 +197,7 @@
     requestAnimationFrame(render);
   }
 
-  /* ---------- Palace Foyer Curtain Reveal (clean warm backlight, no harsh dot bursts) ---------- */
+  /* ---------- Realistic Crushed-Velvet Curtain Reveal ---------- */
   var foyer = document.getElementById('foyerStage');
   var openBtn = document.getElementById('openFoyer');
   var replayBtn = document.getElementById('replayFoyer');
@@ -255,17 +245,17 @@
   }
   if (replayBtn) replayBtn.addEventListener('click', replayFoyer);
 
-  /* ---------- rAF Scroll Hairline, 3D Floral Parallax & Scroll-Geared Khatam Wheel ---------- */
+  /* ---------- Scroll Filament, Floral Parallax & Geared Khatam Wheel ---------- */
   var scrollFill = document.getElementById('scrollFill');
-  var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
-  var wheelEl = document.getElementById('scrollWheel');
+  var pEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  var wheel = document.getElementById('scrollWheel');
   var lastY = scrollY || 0;
-  var scrollRaf = null;
+  var raf = null;
 
-  function updateScroll() {
-    scrollRaf = null;
+  function onScroll() {
+    raf = null;
     var y = scrollY || pageYOffset || 0;
-    scrollWind = Math.max(-6, Math.min(6, scrollWind + (y - lastY) * 0.07));
+    wind = Math.max(-6, Math.min(6, wind + (y - lastY) * 0.07));
     lastY = y;
 
     if (scrollFill) {
@@ -276,42 +266,51 @@
     if (!reduceMotion) {
       var mid = innerHeight * 0.5;
       var damp = innerWidth < 640 ? 0.65 : 1;
-      for (var i = 0; i < parallaxEls.length; i++) {
-        var el = parallaxEls[i];
+      for (var i = 0; i < pEls.length; i++) {
+        var el = pEls[i];
         var speed = (parseFloat(el.getAttribute('data-parallax')) || 0) * damp;
         var rect = el.getBoundingClientRect();
         var dist = rect.top + rect.height * 0.5 - mid;
-        var shift = Math.max(-52, Math.min(52, dist * speed));
-        el.style.setProperty('--py', shift.toFixed(1) + 'px');
-        var drift = parseFloat(el.getAttribute('data-floral-drift'));
+        var py = Math.max(-48, Math.min(48, dist * speed));
+        el.style.setProperty('--py', py.toFixed(1) + 'px');
+        var drift = parseFloat(el.getAttribute('data-drift'));
         if (drift) {
-          var rot = Math.max(-6, Math.min(6, dist * 0.012 * drift));
-          el.style.setProperty('--pr', rot.toFixed(2) + 'deg');
+          var pr = Math.max(-6, Math.min(6, dist * 0.012 * drift));
+          el.style.setProperty('--pr', pr.toFixed(2) + 'deg');
         }
       }
-
-      if (wheelEl) {
-        wheelEl.style.setProperty('--wheel-deg', (y * 0.09).toFixed(2) + 'deg');
-      }
+      if (wheel) wheel.style.setProperty('--wheel-deg', (y * 0.1).toFixed(2) + 'deg');
     }
   }
 
-  addEventListener('scroll', function () {
-    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
-  }, { passive: true });
-  updateScroll();
+  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+  onScroll();
 
-  /* ---------- Choreographed Text, Title & Card Scroll Reveals ---------- */
-  var animEls = document.querySelectorAll('[data-anim]');
+  /* ---------- Reveals ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  function revealVisible() {
+    var vh = innerHeight || document.documentElement.clientHeight;
+    for (var i = reveals.length - 1; i >= 0; i--) {
+      var el = reveals[i];
+      if (el.classList.contains('is-in')) { reveals.splice(i, 1); continue; }
+      var r = el.getBoundingClientRect();
+      if (r.top < vh + 60 && r.bottom > -60) {
+        el.classList.add('is-in');
+        reveals.splice(i, 1);
+      }
+    }
+  }
   if (reduceMotion || !('IntersectionObserver' in window)) {
-    animEls.forEach(function (el) { el.classList.add('is-in'); });
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
   } else {
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); obs.unobserve(en.target); }
       });
-    }, { threshold: 0.04, rootMargin: '0px 0px 40px 0px' });
-    animEls.forEach(function (el) { obs.observe(el); });
+    }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
+    reveals.forEach(function (el) { obs.observe(el); });
+    addEventListener('scroll', revealVisible, { passive: true });
+    revealVisible();
   }
 
   /* ---------- Countdown (29 Dec 2026, 11:00 AM IST = 05:30 UTC) ---------- */
@@ -324,7 +323,7 @@
   };
   var prev = {};
   function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function updateUnit(k, v) {
+  function setU(k, v) {
     var el = units[k]; if (!el) return;
     var s = pad(v);
     if (prev[k] !== s) {
@@ -343,10 +342,10 @@
       if (g) g.hidden = true; if (d) d.hidden = false; return;
     }
     var sec = Math.floor(diff / 1000);
-    updateUnit('days', Math.floor(sec / 86400));
-    updateUnit('hours', Math.floor((sec % 86400) / 3600));
-    updateUnit('minutes', Math.floor((sec % 3600) / 60));
-    updateUnit('seconds', sec % 60);
+    setU('days', Math.floor(sec / 86400));
+    setU('hours', Math.floor((sec % 86400) / 3600));
+    setU('minutes', Math.floor((sec % 3600) / 60));
+    setU('seconds', sec % 60);
   }
   tick(); setInterval(tick, 1000);
 
@@ -361,7 +360,7 @@
         'DTSTART:20261229T053000Z', 'DTEND:20261229T090000Z',
         'SUMMARY:' + esc('Reception of Aqheel Ahamed & Muhsina'),
         'LOCATION:' + esc('The Vaz Arena, Vadapuram, Nilambur, Kerala'),
-        'DESCRIPTION:' + esc('Walima Reception at 11:00 AM IST, Tuesday, 29 December 2026 (20 Rajab 1448 AH).'),
+        'DESCRIPTION:' + esc('Reception at 11:00 am IST, Tuesday, 29 December 2026 (20 Rajab 1448 AH).'),
         'END:VEVENT', 'END:VCALENDAR'
       ];
       var url = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }));
@@ -374,17 +373,17 @@
 
   /* ---------- Copy & Share ---------- */
   var shareUrl = location.href.split('#')[0];
-  var shareText = 'You are cordially invited to the Reception of Aqheel Ahamed & Muhsina on Tuesday, 29 December 2026 at 11:00 AM, The Vaz Arena, Vadapuram, Nilambur.';
+  var shareText = 'You are cordially invited to the Reception of Aqheel Ahamed & Muhsina on Tuesday, 29 December 2026 at 11:00 am, The Vaz Arena, Vadapuram, Nilambur.';
 
-  function copy(txt, okMsg) {
+  function copy(txt, msg) {
     if (navigator.clipboard && isSecureContext) {
-      navigator.clipboard.writeText(txt).then(function () { toast(okMsg); }, function () { fallbackCopy(txt, okMsg); });
-    } else fallbackCopy(txt, okMsg);
+      navigator.clipboard.writeText(txt).then(function () { toast(msg); }, function () { fallback(txt, msg); });
+    } else fallback(txt, msg);
   }
-  function fallbackCopy(txt, okMsg) {
+  function fallback(txt, msg) {
     var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', '');
     ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('Copy the link from your address bar.'); }
+    try { document.execCommand('copy'); toast(msg); } catch (e) { toast('Copy the link from your address bar.'); }
     ta.remove();
   }
 
