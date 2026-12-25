@@ -180,7 +180,6 @@
   /* ---------- Palace Foyer Curtain Opening ---------- */
   var foyer = document.getElementById('foyerStage');
   var openBtn = document.getElementById('openFoyer');
-  var skipBtn = document.getElementById('skipFoyer');
   var replayBtn = document.getElementById('replayFoyer');
   var timers = [];
 
@@ -224,7 +223,6 @@
   else if (foyer) {
     if (page) page.setAttribute('inert', '');
     if (openBtn) openBtn.addEventListener('click', openFoyer);
-    if (skipBtn) skipBtn.addEventListener('click', function () { closeInstant(true); });
     foyer.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeInstant(false); });
   }
   if (replayBtn) replayBtn.addEventListener('click', replayFoyer);
@@ -247,19 +245,6 @@
       });
     }, { threshold: 0.05 });
     reveals.forEach(function (el) { obs.observe(el); });
-  }
-
-  /* ---------- Say Ameen ---------- */
-  var ameenBtn = document.getElementById('sayAmeenBtn');
-  var ameenLabel = document.getElementById('ameenLabel');
-  if (ameenBtn) {
-    ameenBtn.addEventListener('click', function () {
-      var r = ameenBtn.getBoundingClientRect();
-      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 44);
-      if (ameenLabel) ameenLabel.textContent = 'Ameen — Blessing sent';
-      toast('Ameen. Thank you for your prayers and warm wishes.');
-      setTimeout(function () { if (ameenLabel) ameenLabel.textContent = 'Say Ameen'; }, 4200);
-    });
   }
 
   /* ---------- Countdown (29 Dec 2026, 11:00 AM IST = 05:30 UTC) ---------- */
