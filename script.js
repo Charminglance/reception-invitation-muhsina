@@ -205,8 +205,8 @@
     foyer.classList.add('is-open');
     playMusic();
     unlock();
-    timers.push(setTimeout(function () { foyer.classList.add('is-done'); }, 1400));
-    timers.push(setTimeout(function () { foyer.hidden = true; }, 2200));
+    timers.push(setTimeout(function () { foyer.classList.add('is-done'); }, 1520));
+    timers.push(setTimeout(function () { foyer.hidden = true; }, 2400));
   }
   function replayFoyer() {
     if (!foyer) return;

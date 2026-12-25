@@ -202,42 +202,212 @@ body.is-locked .ember-canvas,
   place-items: center;
   padding: 1.5rem;
   overflow: hidden;
-  transition: opacity 0.75s var(--ease), visibility 0.75s var(--ease);
+  perspective: 1600px;
+  transition: opacity 0.8s var(--ease), visibility 0.8s var(--ease);
 }
 .foyer-stage[hidden] { display: none; }
 .foyer-stage.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
 
-.foyer-curtain {
+/* Warm golden chandelier light flooding through the parting seam */
+.foyer-backlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 38% 78% at 50% 45%, rgba(255, 244, 210, 0.85) 0%, rgba(236, 206, 131, 0.35) 36%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 1.4s var(--ease);
+}
+.foyer-stage.is-open .foyer-backlight { opacity: 1; transform: scaleX(2.4); }
+
+/* Overhead antique-brass curtain rod with subtle hanging rings */
+.foyer-rod {
   position: absolute;
   top: 0;
-  bottom: 0;
-  width: 50.5%;
-  background: var(--maroon-deep);
-  transition: transform 1.45s cubic-bezier(0.7, 0.02, 0.22, 1);
-  will-change: transform;
+  left: 0;
+  right: 0;
+  height: 28px;
+  z-index: 5;
+  pointer-events: none;
+  transition: transform 0.9s var(--ease), opacity 0.7s ease;
 }
-.foyer-curtain--l { left: 0; }
-.foyer-curtain--r { right: 0; }
+.foyer-rod__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 11px;
+  background: linear-gradient(180deg, #5A3B0B 0%, #ECCE83 28%, #FFF4CF 46%, #B48024 72%, #3D2605 100%);
+  box-shadow: 0 6px 18px rgba(18, 1, 5, 0.72);
+}
+.foyer-rod__rings {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 22px,
+      rgba(236, 206, 131, 0.55) 22px 25px,
+      rgba(56, 34, 4, 0.75) 25px 27px,
+      transparent 27px 56px
+    );
+  opacity: 0.7;
+}
+.foyer-stage.is-open .foyer-rod { transform: translateY(-110%); opacity: 0; }
+
+/* Heavy physical velvet panels — compress & trail at bottom hem as they pull back */
+.foyer-curtain {
+  position: absolute;
+  top: -10px;
+  bottom: -24px;
+  width: 51.5%;
+  overflow: hidden;
+  background: #2B030B;
+  will-change: transform;
+  transition: transform 1.75s cubic-bezier(0.62, 0.02, 0.22, 1), filter 1.2s ease;
+}
+.foyer-curtain--l {
+  left: -1%;
+  transform-origin: left top;
+  box-shadow: 16px 0 44px rgba(12, 0, 4, 0.72);
+}
+.foyer-curtain--r {
+  right: -1%;
+  transform-origin: right top;
+  box-shadow: -16px 0 44px rgba(12, 0, 4, 0.72);
+}
+
+/* Organic uneven velvet pleats with deep crushed troughs and soft ruby-lit crests */
 .foyer-pleats {
+  position: absolute;
+  inset: -4% -6%;
+  background:
+    linear-gradient(
+      90deg,
+      #140105 0%,
+      #3B0510 3.2%,
+      #7E1328 7.5%,
+      #A41E39 9.8%,
+      #6C0E21 13.4%,
+      #220208 17.5%,
+      #120104 19.8%,
+      #4A0714 24.4%,
+      #8D172E 28.2%,
+      #A9233E 30.8%,
+      #640C1E 34.8%,
+      #1E0207 38.6%,
+      #37050F 43.2%,
+      #83142A 47.4%,
+      #9E1D37 50%,
+      #590A1A 54%,
+      #160105 58.2%,
+      #410612 63%,
+      #921931 67.2%,
+      #AC2540 69.8%,
+      #690E20 74%,
+      #240209 78.2%,
+      #150105 81%,
+      #520917 85.4%,
+      #8B162D 89.2%,
+      #A31F39 91.6%,
+      #5B0B1B 95.8%,
+      #1C0207 100%
+    );
+  animation: velvetDraft 9s ease-in-out infinite alternate;
+}
+.foyer-curtain--r .foyer-pleats {
+  transform: scaleX(-1);
+  animation-delay: -3.2s;
+}
+
+@keyframes velvetDraft {
+  from { transform: translateX(0) skewX(0deg); }
+  to { transform: translateX(1.2%) skewX(0.45deg); }
+}
+.foyer-curtain--r .foyer-pleats {
+  animation-name: velvetDraftR;
+}
+@keyframes velvetDraftR {
+  from { transform: scaleX(-1) translateX(0) skewX(0deg); }
+  to { transform: scaleX(-1) translateX(-1.1%) skewX(-0.45deg); }
+}
+
+/* Soft crushed-velvet micro-fiber pile noise so folds look woven, never plastic */
+.foyer-velvet-nap {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  mix-blend-mode: soft-light;
+  background-size: 240px 240px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65 0.18' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Warm overhead chandelier lightfall & deep gravity shadow at top pinch and floor hem */
+.foyer-lightfall {
   position: absolute;
   inset: 0;
   background:
-    repeating-linear-gradient(90deg, rgba(36, 2, 9, 0.62) 0%, rgba(107, 14, 32, 0.28) 6%, rgba(141, 23, 46, 0.22) 10%, rgba(56, 4, 14, 0.56) 15%, rgba(36, 2, 9, 0.66) 20%),
-    radial-gradient(500px 560px at 50% 45%, rgba(236, 206, 131, 0.12), transparent 72%);
+    linear-gradient(180deg, rgba(16, 1, 5, 0.72) 0%, rgba(16, 1, 5, 0.18) 12%, transparent 28%, transparent 74%, rgba(12, 0, 4, 0.78) 100%),
+    radial-gradient(ellipse 85% 65% at 100% 34%, rgba(255, 224, 150, 0.22) 0%, transparent 66%);
+  pointer-events: none;
 }
+.foyer-curtain--r .foyer-lightfall {
+  background:
+    linear-gradient(180deg, rgba(16, 1, 5, 0.72) 0%, rgba(16, 1, 5, 0.18) 12%, transparent 28%, transparent 74%, rgba(12, 0, 4, 0.78) 100%),
+    radial-gradient(ellipse 85% 65% at 0% 34%, rgba(255, 224, 150, 0.22) 0%, transparent 66%);
+}
+
+/* Heavy antique-gold braided floor hem */
+.foyer-hem {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  height: 16px;
+  border-top: 1px solid rgba(236, 206, 131, 0.55);
+  border-bottom: 1px solid rgba(138, 96, 22, 0.65);
+  background: linear-gradient(180deg, rgba(201, 150, 59, 0.22), rgba(116, 76, 12, 0.34) 52%, rgba(24, 2, 6, 0.5));
+  pointer-events: none;
+}
+
+/* Braided gold bullion trim along the parting seam */
 .foyer-piping {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, var(--brass-dark), var(--brass-hi), var(--brass), var(--brass-dark));
-  opacity: 0.75;
+  width: 6px;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 244, 204, 0.55) 0 3px, rgba(120, 82, 16, 0.7) 3px 6px),
+    linear-gradient(90deg, var(--brass-dark), var(--brass-hi), var(--brass-dark));
+  box-shadow: 0 0 14px rgba(236, 206, 131, 0.28);
+  opacity: 0.9;
 }
-.foyer-curtain--l .foyer-piping { right: 0; }
-.foyer-curtain--r .foyer-piping { left: 0; }
+.foyer-curtain--l .foyer-piping { right: 0; border-left: 1px solid rgba(24, 2, 6, 0.55); }
+.foyer-curtain--r .foyer-piping { left: 0; border-right: 1px solid rgba(24, 2, 6, 0.55); }
 
-.foyer-stage.is-open .foyer-curtain--l { transform: translateX(-102%); }
-.foyer-stage.is-open .foyer-curtain--r { transform: translateX(102%); }
+/* Deep crease shadow along the seam where the two panels meet */
+.foyer-edge-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+}
+.foyer-curtain--l .foyer-edge-shadow { right: 0; background: linear-gradient(90deg, transparent, rgba(14, 0, 4, 0.62)); }
+.foyer-curtain--r .foyer-edge-shadow { left: 0; background: linear-gradient(270deg, transparent, rgba(14, 0, 4, 0.62)); }
+
+/* Realistic draw-back: fabric compresses into tight bunched folds & bottom hem lags slightly behind top rings! */
+.foyer-stage.is-open .foyer-curtain--l {
+  transform: translateX(-18%) scaleX(0.28) skewX(-4.5deg);
+  filter: brightness(0.84) contrast(1.12);
+}
+.foyer-stage.is-open .foyer-curtain--r {
+  transform: translateX(18%) scaleX(0.28) skewX(4.5deg);
+  filter: brightness(0.84) contrast(1.12);
+}
 
 .foyer-card {
   position: relative;
