@@ -1,10 +1,11 @@
-/* Hallmark · v2.0.0 · theme: custom · palette: champagne-oxblood-walima */
-/* critique: replaced SaaS pill buttons with notched Mughal brass-cartouche plaques, added 3D floral parallax depth & drop shadows, increased organic fanous lantern pendulum swing + warm halo flicker, replaced harsh dot bursts with soft chandelier bokeh & velvet petals, built scalloped Islamic palace arch friezes between bands, removed Scroll to read link, added scroll-geared Khatam wheel */
+/* Hallmark · v2.0.0 · theme: custom · palette: dreamy-champagne-oxblood-walima */
+/* critique: broke every systematic/boxy grid into dreamy editorial Reception collage — zero Arabic, floating unboxed Hero date composition, counter-tilted overflowing rose plaques, overlapping rotating wreath medallion, tilted polaroid map pinned with brass diamond, scattered constellation countdown orbs, ghost watermarks, ambient golden-hour mist, swinging brass lanterns, realistic velvet curtains, scalloped Mughal friezes */
 
 :root {
   --silk: #F7EEDB;
   --silk-light: #FCF7EB;
   --silk-mid: #ECE0C4;
+  --blush: rgba(164, 30, 57, 0.08);
   --maroon: #6B0E20;
   --maroon-deep: #4A0714;
   --maroon-void: #2E030B;
@@ -17,25 +18,19 @@
 
   --line-gold: rgba(201, 150, 59, 0.46);
   --line-gold-soft: rgba(201, 150, 59, 0.24);
-  --line-maroon: rgba(107, 14, 32, 0.26);
   --elev-warm: rgba(74, 7, 20, 0.16);
-  --elev-floral: rgba(56, 12, 20, 0.24);
-  --elev-deep: rgba(24, 2, 6, 0.5);
+  --elev-floral: rgba(56, 12, 20, 0.28);
+  --elev-deep: rgba(24, 2, 6, 0.52);
   --on-dark: rgba(247, 238, 219, 0.92);
   --on-dark-muted: rgba(247, 238, 219, 0.72);
   --on-dark-line: rgba(236, 206, 131, 0.34);
-  --glow-amber: rgba(255, 224, 145, 0.44);
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-display: 'Cinzel', Georgia, serif;
   --font-script: 'Pinyon Script', cursive;
-  --font-arabic: 'Amiri', serif;
   --font-sans: 'DM Sans', system-ui, sans-serif;
 
-  /* Cultural notched Mughal cartouche silhouette */
   --cartouche-clip: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
-  --radius-soft: 22px;
-  --radius-arch: 180px 180px 24px 24px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -47,87 +42,46 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 body.is-locked { overflow: hidden; height: 100dvh; }
 img, svg, iframe { display: block; }
 img { max-width: 100%; height: auto; }
-h1, h2, h3, p, ol { margin: 0; }
+h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { overflow-wrap: break-word; min-width: 0; }
-ol { padding: 0; list-style: none; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 ::selection { background: var(--maroon); color: var(--silk); }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
 
-.container { width: min(100% - clamp(1.75rem, 6vw, 5.5rem), 1180px); margin-inline: auto; position: relative; z-index: 2; }
+.container { width: min(100% - clamp(1.5rem, 6vw, 5.5rem), 1160px); margin-inline: auto; position: relative; z-index: 3; }
 
-/* Soft raw-silk texture */
+/* Soft silk grain */
 .silk-grain {
   position: fixed;
   inset: 0;
   z-index: 48;
   pointer-events: none;
-  opacity: 0.038;
+  opacity: 0.04;
   background-size: 180px 180px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.06 0 0 0 0 0.09 0 0 0 6 -3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Soft chandelier bokeh light motes & velvet petals (never covers landing card text) */
-.ambient-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
+.ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .site { position: relative; z-index: 2; }
 
-.scroll-hairline {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 80;
-  background: rgba(201, 150, 59, 0.16);
-  pointer-events: none;
-}
-.scroll-hairline span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, var(--maroon), var(--brass), var(--brass-hi));
-}
+.scroll-hairline { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 80; background: rgba(201, 150, 59, 0.16); pointer-events: none; }
+.scroll-hairline span { display: block; width: 100%; height: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, var(--maroon), var(--brass), var(--brass-hi)); }
 
 /* =====================================================================
-   Shared Typography & Cultural Notched Cartouche Buttons
+   Shared Typography, Organic Tilts & Notched Cartouche Buttons
    ===================================================================== */
 
-.label-quiet {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1rem, 2vw, 1.14rem);
-  font-weight: 500;
-  color: var(--brass-dark);
-}
+.label-quiet { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.02rem, 2.2vw, 1.18rem); font-weight: 500; color: var(--brass-dark); }
 .label-quiet--gold { color: var(--brass-hi); }
-
-.display-serif {
-  margin-top: 4px;
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(2.15rem, 5.2vw, 3.6rem);
-  line-height: 1.1;
-  color: var(--maroon-deep);
-}
-.display-serif--light { color: var(--silk); }
+.display-script { margin-top: 2px; font-family: var(--font-script); font-weight: 400; font-size: clamp(3.3rem, 9.5vw, 5.4rem); line-height: 1.02; color: var(--maroon); }
 
 .foil-maroon {
   background: linear-gradient(112deg, var(--maroon-deep) 0%, var(--maroon) 34%, var(--maroon-lit) 46%, var(--brass) 52%, var(--maroon-lit) 58%, var(--maroon) 74%, var(--maroon-deep) 100%);
@@ -139,12 +93,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   -webkit-text-fill-color: transparent;
   animation: foilSweep 8.5s var(--ease) infinite;
 }
-@keyframes foilSweep {
-  0%, 100% { background-position: 100% 50%; }
-  50% { background-position: 0% 50%; }
-}
+@keyframes foilSweep { 0%, 100% { background-position: 100% 50%; } 50% { background-position: 0% 50%; } }
 
-/* Cultural Mughal notched-tip cartouche plaque buttons (replaces generic SaaS pills!) */
+.tilt-l { transform: rotate(-1.6deg); }
+.tilt-r { transform: rotate(1.8deg); }
+.tilt-l-soft { transform: rotate(-1.1deg); }
+
 .cartouche-btn {
   position: relative;
   display: inline-flex;
@@ -157,10 +111,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.2s var(--ease), filter 0.25s var(--ease);
+  transition: transform 0.24s var(--ease), filter 0.25s var(--ease);
 }
-.cartouche-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-.cartouche-btn:active { transform: translateY(1px); }
+.cartouche-btn:hover { transform: rotate(0deg) translateY(-3px) scale(1.03); filter: brightness(1.07); }
+.cartouche-btn:active { transform: rotate(0deg) translateY(1px); }
 
 .cartouche-btn__inner {
   display: inline-flex;
@@ -168,50 +122,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
   justify-content: center;
   width: 100%;
   min-height: 42px;
-  padding: 0 1.8rem;
+  padding: 0 1.75rem;
   clip-path: var(--cartouche-clip);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.06rem;
+  font-size: 1.08rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
+.cartouche-btn--maroon { background: linear-gradient(135deg, var(--brass-hi), var(--brass), var(--brass-dark)); filter: drop-shadow(0 12px 22px rgba(74, 7, 20, 0.3)); }
+.cartouche-btn--maroon .cartouche-btn__inner { background: linear-gradient(135deg, var(--maroon-lit), var(--maroon-deep)); color: var(--silk); }
+.cartouche-btn--gold-edge { background: linear-gradient(135deg, var(--brass), var(--brass-hi), var(--brass-dark)); filter: drop-shadow(0 10px 18px rgba(74, 7, 20, 0.14)); }
+.cartouche-btn--gold-edge .cartouche-btn__inner { background: var(--silk-light); color: var(--maroon-deep); }
+.cartouche-btn--gold-fill { background: linear-gradient(135deg, #FFF3CA, var(--brass-hi), var(--brass-dark)); filter: drop-shadow(0 12px 24px rgba(20, 2, 6, 0.45)); }
+.cartouche-btn--gold-fill .cartouche-btn__inner { background: linear-gradient(135deg, var(--brass-hi), var(--brass)); color: var(--maroon-void); }
+.cartouche-btn--dark-edge { background: linear-gradient(135deg, rgba(236, 206, 131, 0.65), rgba(201, 150, 59, 0.42)); }
+.cartouche-btn--dark-edge .cartouche-btn__inner { background: var(--maroon-deep); color: var(--silk); }
 
-.cartouche-btn--maroon {
-  background: linear-gradient(135deg, var(--brass-hi), var(--brass), var(--brass-dark));
-  filter: drop-shadow(0 12px 20px rgba(74, 7, 20, 0.28));
-}
-.cartouche-btn--maroon .cartouche-btn__inner {
-  background: linear-gradient(135deg, var(--maroon-lit), var(--maroon-deep));
-  color: var(--silk);
-}
-
-.cartouche-btn--gold-edge {
-  background: linear-gradient(135deg, var(--brass), var(--brass-hi), var(--brass-dark));
-}
-.cartouche-btn--gold-edge .cartouche-btn__inner {
-  background: var(--silk-light);
-  color: var(--maroon-deep);
-}
-
-.cartouche-btn--gold-fill {
-  background: linear-gradient(135deg, #FFF3CA, var(--brass-hi), var(--brass-dark));
-  filter: drop-shadow(0 10px 22px rgba(20, 2, 6, 0.45));
-}
-.cartouche-btn--gold-fill .cartouche-btn__inner {
-  background: linear-gradient(135deg, var(--brass-hi), var(--brass));
-  color: var(--maroon-void);
-}
-
-.cartouche-btn--dark-edge {
-  background: linear-gradient(135deg, rgba(236, 206, 131, 0.65), rgba(201, 150, 59, 0.42));
-}
-.cartouche-btn--dark-edge .cartouche-btn__inner {
-  background: var(--maroon-deep);
-  color: var(--silk);
-}
-
-/* Engraved Audio Medallion (brass-rimmed circular talisman) */
+/* Floating Brass Sound Medallion */
 .audio-medallion {
   position: fixed;
   right: clamp(0.9rem, 2.4vw, 1.8rem);
@@ -229,10 +156,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.96rem;
-  box-shadow: 0 10px 24px -8px var(--elev-deep), inset 0 0 0 2px rgba(236, 206, 131, 0.16);
-  transition: transform 0.2s var(--ease), border-color 0.2s ease;
+  box-shadow: 0 10px 24px -8px var(--elev-deep);
 }
-.audio-medallion:hover { transform: translateY(-2px); border-color: var(--brass-hi); }
 .audio-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 11px; }
 .audio-bars i { width: 2px; height: 4px; border-radius: 2px; background: var(--brass-hi); transform-origin: bottom; }
 .audio-medallion[aria-pressed="true"] .audio-bars i { height: 11px; animation: eq 0.85s ease-in-out infinite; }
@@ -241,146 +166,72 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes eq { 0%, 100% { transform: scaleY(0.32); } 50% { transform: scaleY(1); } }
 
 /* =====================================================================
-   Lively Hanging Lantern Rig (Visibly Swinging Pendulum + Candle Glow)
+   Lantern Rig (Visibly Swinging Pendulum + Candlelight Halo)
    ===================================================================== */
 
-.lantern-rig {
-  position: relative;
-  transform-origin: top center;
-  pointer-events: none;
-  will-change: transform;
-}
-.lantern-rig img { position: relative; z-index: 2; width: 100%; height: auto; filter: drop-shadow(0 14px 20px rgba(32, 6, 10, 0.28)); }
+.lantern-rig { position: relative; transform-origin: top center; pointer-events: none; will-change: transform; }
+.lantern-rig img { position: relative; z-index: 2; width: 100%; height: auto; filter: drop-shadow(0 16px 24px rgba(32, 6, 10, 0.32)); }
 .lantern-rig__halo {
   position: absolute;
   left: 50%;
   top: 56%;
-  width: 190%;
+  width: 210%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 218, 118, 0.45) 0%, rgba(230, 165, 58, 0.14) 44%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 220, 124, 0.5) 0%, rgba(230, 165, 58, 0.16) 44%, transparent 72%);
   animation: candleBreath 2.7s ease-in-out infinite alternate;
   z-index: 1;
 }
+@keyframes candleBreath { 0% { opacity: 0.58; transform: translate(-50%, -50%) scale(0.88); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.95); } }
+@keyframes swingStrongL { 0% { transform: rotate(-10deg); } 100% { transform: rotate(9deg); } }
+@keyframes swingStrongR { 0% { transform: rotate(9deg); } 100% { transform: rotate(-9.5deg); } }
+@keyframes swingFoyer { 0% { transform: rotate(-8.5deg); } 100% { transform: rotate(8.5deg); } }
 
-@keyframes candleBreath {
-  0% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.88); }
-  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
-  100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.95); }
-}
+.floral-float { will-change: transform; transform: translate3d(0, var(--py, 0px), 0) rotate(var(--pr, 0deg)); }
+.floral-float img { width: 100%; height: auto; filter: drop-shadow(0 18px 24px var(--elev-floral)); }
 
-@keyframes swingStrongL {
-  0% { transform: rotate(-9.5deg); }
-  100% { transform: rotate(8.5deg); }
-}
-@keyframes swingStrongR {
-  0% { transform: rotate(8.8deg); }
-  100% { transform: rotate(-9.2deg); }
-}
-@keyframes swingFoyer {
-  0% { transform: rotate(-8deg); }
-  100% { transform: rotate(8deg); }
-}
-
-/* 3D Embroidered Floral Depth & Scroll Parallax */
-.floral-float {
-  will-change: transform;
-  transform: translate3d(0, var(--py, 0px), 0) rotate(var(--pr, 0deg));
-  transition: transform 0.12s linear;
-}
-.floral-float img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 16px 22px var(--elev-floral));
-}
-
-/* =====================================================================
-   Architectural Mughal Scalloped Palace Friezes (Unique Band Transitions!)
-   ===================================================================== */
-
-.frieze {
-  position: relative;
-  height: 22px;
-  width: 100%;
-  z-index: 5;
-  margin: -1px 0;
-  pointer-events: none;
-}
+/* Scalloped Palace Friezes & Jaali Seams */
+.frieze { position: relative; height: 22px; width: 100%; z-index: 5; margin: -1px 0; pointer-events: none; }
 .frieze--silk-to-light {
   background-color: var(--silk-light);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22' viewBox='0 0 64 22'%3E%3Cpath d='M0 0 H64 V6 C54 6 44 14 32 21 C20 14 10 6 0 6 Z' fill='%23F7EEDB'/%3E%3Cpath d='M0 6 C10 6 20 14 32 21 C44 14 54 6 64 6' fill='none' stroke='%23C9963B' stroke-width='1.15'/%3E%3Ccircle cx='32' cy='10' r='1.6' fill='%23C9963B' opacity='0.7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22' viewBox='0 0 64 22'%3E%3Cpath d='M0 0 H64 V6 C54 6 44 14 32 21 C20 14 10 6 0 6 Z' fill='%23F7EEDB'/%3E%3Cpath d='M0 6 C10 6 20 14 32 21 C44 14 54 6 64 6' fill='none' stroke='%23C9963B' stroke-width='1.15'/%3E%3Ccircle cx='32' cy='10' r='1.6' fill='%23C9963B' opacity='0.7'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: top center;
 }
-
-.arch-frieze {
-  position: relative;
-  height: 36px;
-  width: 100%;
-  z-index: 5;
-  margin: -1px 0;
-  pointer-events: none;
-}
+.arch-frieze { position: relative; height: 34px; width: 100%; z-index: 5; margin: -1px 0; pointer-events: none; }
 .arch-frieze--to-maroon {
   background-color: var(--silk);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='36' viewBox='0 0 80 36'%3E%3Cpath d='M0 36 V26 C12 26 24 14 40 3 C56 14 68 26 80 26 V36 Z' fill='%234A0714'/%3E%3Cpath d='M0 26 C12 26 24 14 40 3 C56 14 68 26 80 26' fill='none' stroke='%23ECCE83' stroke-width='1.4'/%3E%3Cpath d='M36 20 L40 14 L44 20 L40 26 Z' fill='none' stroke='%23C9963B' stroke-width='1' opacity='0.8'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='34' viewBox='0 0 80 34'%3E%3Cpath d='M0 34 V24 C12 24 24 13 40 3 C56 13 68 24 80 24 V34 Z' fill='%234A0714'/%3E%3Cpath d='M0 24 C12 24 24 13 40 3 C56 13 68 24 80 24' fill='none' stroke='%23ECCE83' stroke-width='1.4'/%3E%3Cpath d='M36 19 L40 13 L44 19 L40 25 Z' fill='none' stroke='%23C9963B' stroke-width='1' opacity='0.8'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: bottom center;
 }
 .arch-frieze--from-maroon {
   background-color: var(--silk);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='36' viewBox='0 0 80 36'%3E%3Cpath d='M0 0 V10 C12 10 24 22 40 33 C56 22 68 10 80 10 V0 Z' fill='%232E030B'/%3E%3Cpath d='M0 10 C12 10 24 22 40 33 C56 22 68 10 80 10' fill='none' stroke='%23ECCE83' stroke-width='1.4'/%3E%3Ccircle cx='40' cy='16' r='2' fill='%23ECCE83' opacity='0.8'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='34' viewBox='0 0 80 34'%3E%3Cpath d='M0 0 V10 C12 10 24 21 40 31 C56 21 68 10 80 10 V0 Z' fill='%232E030B'/%3E%3Cpath d='M0 10 C12 10 24 21 40 31 C56 21 68 10 80 10' fill='none' stroke='%23ECCE83' stroke-width='1.4'/%3E%3Ccircle cx='40' cy='15' r='2' fill='%23ECCE83' opacity='0.8'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: top center;
 }
-
-.jaali-seam {
+.jaali-seam--gold {
   position: relative;
   height: 20px;
   width: 100%;
-  background-color: var(--silk);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cline x1='0' y1='10' x2='40' y2='10' stroke='%23C9963B' stroke-opacity='0.4' stroke-width='0.9'/%3E%3Cpath d='M20 3 L26 10 L20 17 L14 10 Z' fill='%23F7EEDB' stroke='%23C9963B' stroke-width='1'/%3E%3Ccircle cx='20' cy='10' r='1.5' fill='%236B0E20'/%3E%3C/svg%3E");
+  background-color: var(--maroon-void);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='20' viewBox='0 0 44 20'%3E%3Cline x1='0' y1='10' x2='44' y2='10' stroke='%23ECCE83' stroke-opacity='0.45' stroke-width='0.9'/%3E%3Cpath d='M22 3 L29 10 L22 17 L15 10 Z' fill='%234A0714' stroke='%23ECCE83' stroke-width='1'/%3E%3Ccircle cx='22' cy='10' r='1.6' fill='%23ECCE83'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: center;
   margin: -1px 0;
 }
-.jaali-seam--gold {
-  background-color: var(--maroon-void);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='20' viewBox='0 0 44 20'%3E%3Cline x1='0' y1='10' x2='44' y2='10' stroke='%23ECCE83' stroke-opacity='0.45' stroke-width='0.9'/%3E%3Cpath d='M22 3 L29 10 L22 17 L15 10 Z' fill='%234A0714' stroke='%23ECCE83' stroke-width='1'/%3E%3Ccircle cx='22' cy='10' r='1.6' fill='%23ECCE83'/%3E%3C/svg%3E");
-}
 
 /* =====================================================================
-   Opening: Realistic Crushed-Velvet Palace Curtains & Keyhole Folio
+   Opening: Crushed-Velvet Palace Curtains (Zero Arabic)
    ===================================================================== */
 
-.foyer-stage {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  overflow: hidden;
-  perspective: 1600px;
-  transition: opacity 0.85s var(--ease), visibility 0.85s var(--ease);
-}
+.foyer-stage { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.5rem; overflow: hidden; perspective: 1600px; transition: opacity 0.85s var(--ease), visibility 0.85s var(--ease); }
 .foyer-stage[hidden] { display: none; }
 .foyer-stage.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
 
-.foyer-backlight {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 38% 78% at 50% 45%, rgba(255, 244, 210, 0.85) 0%, rgba(236, 206, 131, 0.35) 36%, transparent 72%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s ease, transform 1.4s var(--ease);
-}
+.foyer-backlight { position: absolute; inset: 0; background: radial-gradient(ellipse 38% 78% at 50% 45%, rgba(255, 244, 210, 0.85) 0%, rgba(236, 206, 131, 0.35) 36%, transparent 72%); opacity: 0; pointer-events: none; transition: opacity 0.6s ease, transform 1.4s var(--ease); }
 .foyer-stage.is-open .foyer-backlight { opacity: 1; transform: scaleX(2.4); }
 
 .foyer-rod { position: absolute; top: 0; left: 0; right: 0; height: 28px; z-index: 5; pointer-events: none; transition: transform 0.9s var(--ease), opacity 0.7s ease; }
@@ -388,60 +239,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foyer-rod__rings { position: absolute; top: 10px; left: 0; right: 0; height: 14px; background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(236, 206, 131, 0.55) 22px 25px, rgba(56, 34, 4, 0.75) 25px 27px, transparent 27px 56px); opacity: 0.7; }
 .foyer-stage.is-open .foyer-rod { transform: translateY(-110%); opacity: 0; }
 
-.foyer-curtain {
-  position: absolute;
-  top: -10px;
-  bottom: -24px;
-  width: 51.5%;
-  overflow: hidden;
-  background: #2B030B;
-  will-change: transform;
-  transition: transform 1.75s cubic-bezier(0.62, 0.02, 0.22, 1), filter 1.2s ease;
-}
+.foyer-curtain { position: absolute; top: -10px; bottom: -24px; width: 51.5%; overflow: hidden; background: #2B030B; will-change: transform; transition: transform 1.75s cubic-bezier(0.62, 0.02, 0.22, 1), filter 1.2s ease; }
 .foyer-curtain--l { left: -1%; transform-origin: left top; box-shadow: 16px 0 44px rgba(12, 0, 4, 0.72); }
 .foyer-curtain--r { right: -1%; transform-origin: right top; box-shadow: -16px 0 44px rgba(12, 0, 4, 0.72); }
 
 .foyer-pleats {
   position: absolute;
   inset: -4% -6%;
-  background: linear-gradient(
-    90deg,
-    #140105 0%, #3B0510 3.2%, #7E1328 7.5%, #A41E39 9.8%, #6C0E21 13.4%, #220208 17.5%,
-    #120104 19.8%, #4A0714 24.4%, #8D172E 28.2%, #A9233E 30.8%, #640C1E 34.8%, #1E0207 38.6%,
-    #37050F 43.2%, #83142A 47.4%, #9E1D37 50%, #590A1A 54%, #160105 58.2%, #410612 63%,
-    #921931 67.2%, #AC2540 69.8%, #690E20 74%, #240209 78.2%, #150105 81%, #520917 85.4%,
-    #8B162D 89.2%, #A31F39 91.6%, #5B0B1B 95.8%, #1C0207 100%
-  );
+  background: linear-gradient(90deg, #140105 0%, #3B0510 3.2%, #7E1328 7.5%, #A41E39 9.8%, #6C0E21 13.4%, #220208 17.5%, #120104 19.8%, #4A0714 24.4%, #8D172E 28.2%, #A9233E 30.8%, #640C1E 34.8%, #1E0207 38.6%, #37050F 43.2%, #83142A 47.4%, #9E1D37 50%, #590A1A 54%, #160105 58.2%, #410612 63%, #921931 67.2%, #AC2540 69.8%, #690E20 74%, #240209 78.2%, #150105 81%, #520917 85.4%, #8B162D 89.2%, #A31F39 91.6%, #5B0B1B 95.8%, #1C0207 100%);
   animation: velvetDraft 9s ease-in-out infinite alternate;
 }
 .foyer-curtain--r .foyer-pleats { transform: scaleX(-1); animation-name: velvetDraftR; animation-delay: -3.2s; }
 @keyframes velvetDraft { from { transform: translateX(0) skewX(0deg); } to { transform: translateX(1.2%) skewX(0.45deg); } }
 @keyframes velvetDraftR { from { transform: scaleX(-1) translateX(0) skewX(0deg); } to { transform: scaleX(-1) translateX(-1.1%) skewX(-0.45deg); } }
 
-.foyer-velvet-nap {
-  position: absolute;
-  inset: 0;
-  opacity: 0.24;
-  mix-blend-mode: soft-light;
-  background-size: 240px 240px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65 0.18' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E");
-  pointer-events: none;
-}
-
-.foyer-lightfall {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(16, 1, 5, 0.72) 0%, rgba(16, 1, 5, 0.18) 12%, transparent 28%, transparent 74%, rgba(12, 0, 4, 0.78) 100%),
-    radial-gradient(ellipse 85% 65% at 100% 34%, rgba(255, 224, 150, 0.22) 0%, transparent 66%);
-  pointer-events: none;
-}
-.foyer-curtain--r .foyer-lightfall {
-  background:
-    linear-gradient(180deg, rgba(16, 1, 5, 0.72) 0%, rgba(16, 1, 5, 0.18) 12%, transparent 28%, transparent 74%, rgba(12, 0, 4, 0.78) 100%),
-    radial-gradient(ellipse 85% 65% at 0% 34%, rgba(255, 224, 150, 0.22) 0%, transparent 66%);
-}
-
+.foyer-velvet-nap { position: absolute; inset: 0; opacity: 0.24; mix-blend-mode: soft-light; background-size: 240px 240px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65 0.18' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E"); pointer-events: none; }
+.foyer-lightfall { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 1, 5, 0.72) 0%, rgba(16, 1, 5, 0.18) 12%, transparent 28%, transparent 74%, rgba(12, 0, 4, 0.78) 100%), radial-gradient(ellipse 85% 65% at 100% 34%, rgba(255, 224, 150, 0.22) 0%, transparent 66%); pointer-events: none; }
+.foyer-curtain--r .foyer-lightfall { background: linear-gradient(180deg, rgba(16, 1, 5, 0.72) 0%, rgba(16, 1, 5, 0.18) 12%, transparent 28%, transparent 74%, rgba(12, 0, 4, 0.78) 100%), radial-gradient(ellipse 85% 65% at 0% 34%, rgba(255, 224, 150, 0.22) 0%, transparent 66%); }
 .foyer-hem { position: absolute; left: 0; right: 0; bottom: 24px; height: 16px; border-top: 1px solid rgba(236, 206, 131, 0.55); border-bottom: 1px solid rgba(138, 96, 22, 0.65); background: linear-gradient(180deg, rgba(201, 150, 59, 0.22), rgba(116, 76, 12, 0.34) 52%, rgba(24, 2, 6, 0.5)); pointer-events: none; }
 .foyer-piping { position: absolute; top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(180deg, rgba(255, 244, 204, 0.55) 0 3px, rgba(120, 82, 16, 0.7) 3px 6px), linear-gradient(90deg, var(--brass-dark), var(--brass-hi), var(--brass-dark)); box-shadow: 0 0 14px rgba(236, 206, 131, 0.28); opacity: 0.9; }
 .foyer-curtain--l .foyer-piping { right: 0; border-left: 1px solid rgba(24, 2, 6, 0.55); }
@@ -456,8 +270,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foyer-card {
   position: relative;
   z-index: 10;
-  width: min(100%, 340px);
-  padding: 2rem 1.8rem 2rem;
+  width: min(100%, 336px);
+  padding: 2rem 1.7rem 1.9rem;
   text-align: center;
   background: var(--silk-light);
   border: 1px solid var(--brass);
@@ -467,269 +281,309 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .foyer-stage.is-open .foyer-card { transform: scale(0.94) translateY(-18px); opacity: 0; pointer-events: none; }
 
-.lantern-rig--foyer { width: 58px; margin: -6px auto 2px; animation: swingFoyer 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-
-.foyer-bismillah { font-family: var(--font-arabic); font-size: 1.38rem; color: var(--brass-dark); line-height: 1.65; }
-.foyer-date { margin-top: 6px; font-family: var(--font-serif); font-style: italic; font-size: 1.08rem; font-weight: 600; color: var(--ink-soft); }
+.lantern-rig--foyer { width: 58px; margin: -6px auto 4px; animation: swingFoyer 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+.foyer-eyebrow { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--brass-dark); }
+.foyer-script { font-family: var(--font-script); font-size: 3.1rem; line-height: 0.96; color: var(--maroon); margin-top: 2px; }
+.foyer-date { margin-top: 6px; font-family: var(--font-serif); font-style: italic; font-size: 1.06rem; font-weight: 600; color: var(--ink-soft); }
 .foyer-ornament { display: flex; justify-content: center; margin: 12px auto; }
 .foyer-couple { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1.42; color: var(--maroon-deep); letter-spacing: 0.04em; }
 .foyer-couple span { font-family: var(--font-serif); font-style: italic; font-size: 1.2em; font-weight: 500; color: var(--brass-dark); padding-right: 0.14em; }
-.foyer-venue { margin-top: 8px; font-family: var(--font-serif); font-style: italic; font-size: 1.04rem; color: var(--ink-soft); }
-.foyer-enter { width: 100%; margin-top: 22px; }
+.foyer-venue { margin-top: 6px; font-family: var(--font-serif); font-style: italic; font-size: 1.02rem; color: var(--ink-soft); }
+.foyer-enter { width: 100%; margin-top: 20px; }
 
 /* =====================================================================
-   1. Hero (Mobile-first lush palace poster · 55/45 split on desktop)
+   1. Dreamy Unboxed Asymmetrical Hero
    ===================================================================== */
 
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-  min-height: 100dvh;
-  background: var(--silk);
   position: relative;
-}
-
-.hero-left {
+  min-height: 96dvh;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(2rem, 4.5vw, 3.6rem) clamp(1.8rem, 5.5vw, 5.2rem);
-  background: radial-gradient(640px 460px at 18% 36%, var(--silk-light) 0%, transparent 72%), var(--silk);
-  position: relative;
-  z-index: 3;
+  align-items: center;
   overflow: hidden;
+  padding: clamp(3.2rem, 6vw, 4.6rem) clamp(1.3rem, 5vw, 4.8rem) clamp(4.8rem, 7vw, 5.8rem);
+  background: radial-gradient(640px 440px at 78% 22%, rgba(255, 248, 224, 0.95), transparent 72%), radial-gradient(520px 420px at 14% 78%, rgba(164, 30, 57, 0.09), transparent 72%), var(--silk);
 }
 
-.hero-mob-lantern,
-.hero-mob-spray-wrap { display: none; pointer-events: none; user-select: none; }
+/* Soft drifting ambient mist blobs */
+.hero-mist { position: absolute; border-radius: 50%; filter: blur(48px); pointer-events: none; z-index: 0; }
+.hero-mist--a { width: 340px; height: 340px; top: -60px; right: -80px; background: rgba(236, 206, 131, 0.34); animation: mistDrift 12s ease-in-out infinite alternate; }
+.hero-mist--b { width: 300px; height: 300px; bottom: 40px; left: -90px; background: rgba(141, 23, 46, 0.14); animation: mistDrift 14s ease-in-out infinite alternate-reverse; }
+@keyframes mistDrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(22px, -18px) scale(1.12); } }
 
-.hero-bismillah { font-family: var(--font-arabic); font-size: clamp(1.36rem, 2.5vw, 1.75rem); color: var(--brass-dark); line-height: 1.65; text-align: left; }
-.hero-bismillah-en { margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--ink-soft); max-width: 38ch; }
-
-.hero-left__core { padding-block: clamp(1.6rem, 4.8vw, 3.2rem); position: relative; z-index: 2; }
-.hero-kicker { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.04rem, 2.2vw, 1.24rem); color: var(--ink-soft); }
-
-.hero-script {
-  margin: 0 0 6px -6px;
-  font-family: var(--font-script);
-  font-weight: 400;
-  font-size: clamp(4.8rem, 11.8vw, 8.6rem);
-  line-height: 0.94;
-  position: relative;
-  z-index: 4;
-}
-
-.hero-names { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25em 0.55em; }
-.hero-name { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 3.3vw, 2.45rem); color: var(--ink); letter-spacing: 0.04em; }
-.hero-and { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--brass-dark); }
-
-.hero-date-plaque {
-  margin-top: 24px;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 16px 26px;
-  border-radius: var(--radius-soft);
-  background: var(--silk-light);
-  border: 1px solid var(--line-gold);
-  box-shadow: 0 20px 40px -22px var(--elev-warm), inset 0 0 0 4px var(--silk-light), inset 0 0 0 5px var(--line-gold-soft);
-  will-change: transform;
-  transform: translate3d(0, var(--py, 0px), 0);
-}
-.hero-date-main { font-family: var(--font-serif); font-size: clamp(1.18rem, 2.2vw, 1.38rem); color: var(--ink); }
-.hero-date-main strong { font-size: 1.45em; font-weight: 700; color: var(--maroon); padding: 0 0.06em; font-variant-numeric: lining-nums tabular-nums; }
-.hero-date-sub { font-family: var(--font-sans); font-size: 0.92rem; color: var(--maroon-deep); }
-.hero-date-hijri { font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--brass-dark); }
-
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
-.hero-left__venue { font-family: var(--font-serif); font-style: italic; font-size: 1.02rem; color: var(--ink-soft); position: relative; z-index: 2; }
-
-/* Right: Full-Bleed Royal Maroon Velvet Jharokha Panel */
-.hero-right {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  padding: clamp(3rem, 5vw, 4rem) clamp(1.5rem, 3.5vw, 3rem);
-  background: radial-gradient(560px 560px at 50% 42%, var(--maroon-lit) 0%, var(--maroon) 42%, var(--maroon-void) 100%);
-}
-.hero-right__lattice {
+/* Giant translucent background watermarks creating dreamy collage depth */
+.hero-ghost-year {
   position: absolute;
-  inset: 0;
-  opacity: 0.16;
-  background-image:
-    repeating-linear-gradient(45deg, transparent 0 24px, rgba(236, 206, 131, 0.35) 24px 25px),
-    repeating-linear-gradient(-45deg, transparent 0 24px, rgba(236, 206, 131, 0.35) 24px 25px);
-  pointer-events: none;
-}
-.hero-vertical-tag {
-  position: absolute;
-  right: -68px;
-  top: 50%;
-  transform: translateY(-50%) rotate(90deg);
+  right: -4%;
+  top: 8%;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.84rem;
-  color: rgba(236, 206, 131, 0.56);
-  white-space: nowrap;
+  font-weight: 600;
+  font-size: clamp(7rem, 26vw, 18rem);
+  line-height: 0.85;
+  color: rgba(201, 150, 59, 0.11);
   pointer-events: none;
+  user-select: none;
+  transform: translate3d(0, var(--py, 0px), 0) rotate(-6deg);
+}
+.hero-ghost-mono {
+  position: absolute;
+  left: -6%;
+  bottom: 12%;
+  font-family: var(--font-script);
+  font-size: clamp(8rem, 30vw, 18rem);
+  line-height: 0.8;
+  color: rgba(107, 14, 32, 0.055);
+  pointer-events: none;
+  user-select: none;
+  transform: translate3d(0, var(--py, 0px), 0) rotate(5deg);
 }
 
-.jharokha { position: relative; width: min(100%, 340px); display: flex; flex-direction: column; align-items: center; z-index: 2; }
-.jharokha__lantern { position: absolute; top: -66px; width: 64px; z-index: 4; }
-.jharokha__lantern--l { left: -24px; animation: swingStrongL 3.1s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-.jharokha__lantern--r { right: -24px; top: -44px; width: 54px; animation: swingStrongR 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+.hero-bleed-corner { position: absolute; left: -18px; top: -18px; width: clamp(110px, 28vw, 185px); z-index: 1; opacity: 0.88; pointer-events: none; }
 
+.hero-lantern { position: absolute; z-index: 3; }
+.hero-lantern--l { left: 4px; top: -10px; width: clamp(58px, 8vw, 96px); animation: swingStrongL 3s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+.hero-lantern--r { right: 12px; top: 26px; width: clamp(46px, 6.5vw, 76px); animation: swingStrongR 3.7s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+
+.hero-stage {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 1160px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.hero-content { text-align: left; }
+.hero-bismillah-en { font-family: var(--font-serif); font-style: italic; font-size: clamp(0.96rem, 2.2vw, 1.16rem); line-height: 1.45; color: var(--ink-soft); }
+.hero-kicker { margin-top: 18px; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.06rem, 2.4vw, 1.24rem); color: var(--brass-dark); }
+
+/* Gently angled dreamy sweeping Reception title */
+.hero-script {
+  margin: 0 0 8px -6px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(4.6rem, 15vw, 8.8rem);
+  line-height: 0.92;
+  transform: rotate(-3.2deg) translate3d(0, var(--py, 0px), 0);
+  transform-origin: left center;
+}
+
+/* Organic diagonally offset couple names */
+.hero-names { margin-top: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.hero-name { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.55rem, 4.2vw, 2.55rem); color: var(--ink); letter-spacing: 0.04em; line-height: 1.16; }
+.hero-name--bride { margin-left: clamp(1.4rem, 6vw, 4rem); }
+.hero-and { font-family: var(--font-script); font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 0.65; color: var(--brass); margin: -4px 0 -4px clamp(0.8rem, 3vw, 2rem); transform: rotate(-6deg); }
+
+/* UNBOXED floating sculptural date composition */
+.hero-date-float {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  transform: rotate(-1.2deg) translate3d(0, var(--py, 0px), 0);
+}
+.hero-date-day {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(4.4rem, 13vw, 6.4rem);
+  line-height: 0.8;
+  color: var(--maroon);
+  text-shadow: 0 12px 24px rgba(107, 14, 32, 0.16);
+}
+.hero-date-stack { padding-left: 14px; border-left: 1.5px solid var(--brass); text-align: left; }
+.hero-date-top { font-family: var(--font-serif); font-size: clamp(1.1rem, 2.4vw, 1.32rem); font-weight: 600; color: var(--ink); line-height: 1.25; }
+.hero-date-mid { font-family: var(--font-sans); font-size: 0.9rem; color: var(--maroon-deep); margin-top: 2px; }
+.hero-date-hijri { font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--brass-dark); }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+/* Desktop right-side dreamy arched jharokha */
+.hero-jharokha { position: relative; display: flex; flex-direction: column; align-items: center; }
 .jharokha__frame {
   position: relative;
-  width: 100%;
+  width: min(100%, 340px);
   aspect-ratio: 3 / 4;
   border-radius: 220px 220px 24px 24px;
-  border: 1px solid var(--brass-hi);
-  background: radial-gradient(circle at 50% 50%, rgba(236, 206, 131, 0.16), rgba(46, 3, 11, 0.72) 72%);
-  box-shadow: 0 32px 64px rgba(24, 2, 6, 0.55), inset 0 0 0 9px rgba(46, 3, 11, 0.5), inset 0 0 0 10px rgba(236, 206, 131, 0.35);
+  border: 1px solid var(--brass);
+  background: radial-gradient(circle at 50% 48%, var(--maroon-lit) 0%, var(--maroon) 48%, var(--maroon-void) 100%);
+  box-shadow: 0 34px 68px rgba(46, 3, 11, 0.4), inset 0 0 0 9px rgba(46, 3, 11, 0.35), inset 0 0 0 10px rgba(236, 206, 131, 0.4);
   display: grid;
   place-items: center;
-  will-change: transform;
-  transform: translate3d(0, var(--py, 0px), 0);
+  transform: rotate(2.2deg) translate3d(0, var(--py, 0px), 0);
 }
-.jharokha__wheel { position: absolute; left: 50%; top: 50%; width: 84%; max-width: none; opacity: 0.74; transform: translate(-50%, -50%); animation: spinCentered 48s linear infinite; }
-.jharokha__wreath { position: absolute; left: 50%; top: 50%; width: 74%; max-width: none; filter: drop-shadow(0 18px 28px rgba(24, 2, 6, 0.65)); transform: translate(-50%, -50%); animation: spinCentered 36s linear infinite reverse; }
+.jharokha__wheel { position: absolute; left: 50%; top: 50%; width: 86%; max-width: none; opacity: 0.72; transform: translate(-50%, -50%); animation: spinCentered 48s linear infinite; }
+.jharokha__wreath { position: absolute; left: 50%; top: 50%; width: 76%; max-width: none; transform: translate(-50%, -50%); animation: spinCentered 36s linear infinite reverse; filter: drop-shadow(0 18px 28px rgba(24, 2, 6, 0.6)); }
 .jharokha__monogram { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--brass-hi); }
-.jharokha__monogram strong { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: 0.06em; line-height: 1; }
-.jharokha__monogram span { display: block; margin-top: 6px; font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--silk); }
-.jharokha__spray-wrap { width: 114%; margin-top: -32px; position: relative; z-index: 4; will-change: transform; transform: translate3d(0, var(--py, 0px), 0); }
-.jharokha__spray { width: 100%; max-width: none; filter: drop-shadow(0 16px 22px rgba(24, 2, 6, 0.55)); }
+.jharokha__monogram strong { display: block; font-family: var(--font-display); font-size: 1.9rem; letter-spacing: 0.06em; line-height: 1; }
+.jharokha__monogram span { display: block; margin-top: 6px; font-family: var(--font-serif); font-style: italic; color: var(--silk); }
+.jharokha__spray { width: 118%; margin-top: -36px; position: relative; z-index: 4; }
+
+.hero-spray-float { position: absolute; left: 50%; bottom: -22px; width: min(116%, 560px); transform: translate3d(-50%, var(--py, 0px), 0) rotate(var(--pr, 0deg)); z-index: 2; pointer-events: none; }
+.hero-spray-float img { width: 100%; max-width: none; }
 
 /* =====================================================================
-   2. Illuminated Manuscript Verse Spread
+   2. Dreamy Collage: Overlapping Tilted Families + Overflowing Roses
    ===================================================================== */
 
-/* =====================================================================
-   2. Soft-Arched Family Plaques (tighter mobile rhythm!)
-   ===================================================================== */
+.collage { position: relative; padding-top: clamp(2.8rem, 5.5vw, 4.6rem); background: radial-gradient(620px 420px at 85% 24%, var(--blush), transparent 70%), var(--silk-light); overflow: hidden; }
+.collage-ghost { position: absolute; left: -4%; top: 20%; font-family: var(--font-script); font-size: clamp(8rem, 28vw, 17rem); color: rgba(201, 150, 59, 0.09); transform: rotate(-10deg) translate3d(0, var(--py, 0px), 0); pointer-events: none; user-select: none; }
 
-.houses { padding-top: clamp(2.6rem, 5vw, 4.4rem); background: var(--silk-light); }
-.houses__intro { text-align: center; margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
+.collage-medallion {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(220px, 52vw, 310px);
+  aspect-ratio: 1;
+  transform: translate(-50%, calc(-50% + var(--py, 0px)));
+  pointer-events: none;
+  opacity: 0.42;
+  z-index: 1;
+}
+@keyframes spinPlain { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.collage-medallion__wheel { position: absolute; inset: -10%; width: 120%; height: 120%; max-width: none; animation: spinPlain 54s linear infinite; }
+.collage-medallion__wreath { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; animation: spinPlain 42s linear infinite reverse; }
 
-.houses__grid {
+.collage__head { text-align: center; margin-bottom: clamp(1.8rem, 3.6vw, 2.8rem); position: relative; z-index: 3; }
+
+.collage__scatter {
+  position: relative;
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.1rem, 3vw, 2.6rem);
-  max-width: 960px;
+  gap: clamp(1.4rem, 4vw, 3rem);
+  max-width: 920px;
   margin-inline: auto;
-  padding-bottom: clamp(2.4rem, 4.5vw, 3.8rem);
+  padding-bottom: clamp(3rem, 5vw, 4.4rem);
 }
 
-.house-card {
+/* Overflow: visible so embroidered roses literally bloom OUT beyond the plaque! */
+.scrap {
   position: relative;
+  overflow: visible;
   text-align: center;
-  padding: clamp(1.9rem, 3.8vw, 2.8rem) clamp(1.2rem, 3vw, 2.2rem) clamp(2rem, 4vw, 3rem);
-  border-radius: var(--radius-arch);
-  background: var(--silk-light);
-  border: 1px solid var(--line-gold);
-  box-shadow: 0 22px 44px -22px var(--elev-warm), inset 0 0 0 5px var(--silk-light), inset 0 0 0 6px var(--line-gold-soft);
-  overflow: hidden;
-  will-change: transform;
-  transform: translate3d(0, var(--py, 0px), 0);
-}
-.house-card__corner { position: absolute; width: clamp(68px, 21%, 108px); pointer-events: none; z-index: 1; }
-.house-card__corner--bl { left: 2px; bottom: 2px; }
-.house-card__corner--bl img { transform: scaleY(-1); }
-.house-card__corner--br { right: 2px; bottom: 2px; }
-.house-card__corner--br img { transform: scale(-1, -1); }
-
-.house__role { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--brass-dark); position: relative; z-index: 2; }
-.house__name { margin-top: 4px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.42rem, 3vw, 2rem); color: var(--maroon-deep); letter-spacing: 0.03em; position: relative; z-index: 2; }
-.house__rule { width: 42px; height: 1px; background: var(--brass); margin: 10px auto; position: relative; z-index: 2; }
-.house__rel { font-family: var(--font-serif); font-style: italic; font-size: 0.96rem; color: var(--brass-dark); position: relative; z-index: 2; }
-.house__parents { margin-top: 2px; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.12rem, 2.1vw, 1.32rem); color: var(--ink); position: relative; z-index: 2; }
-.house__home { margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--ink-soft); position: relative; z-index: 2; }
-
-.sharing-strip {
-  padding: clamp(1.8rem, 3.6vw, 2.8rem) 1.5rem;
-  text-align: center;
-  background: radial-gradient(640px 260px at 50% 50%, var(--maroon) 0%, var(--maroon-deep) 70%);
-  color: var(--silk);
-}
-.sharing-strip__vine { width: min(76%, 300px); margin: 0 auto 8px; will-change: transform; transform: translate3d(0, var(--py, 0px), 0); filter: drop-shadow(0 8px 14px rgba(18, 1, 5, 0.45)); }
-.sharing-strip__kicker { font-family: var(--font-serif); font-style: italic; font-size: 1.04rem; color: var(--brass-hi); }
-.sharing-strip__names { margin-top: 4px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 32px; font-family: var(--font-script); font-size: clamp(1.95rem, 5vw, 2.8rem); color: var(--silk); }
-
-/* =====================================================================
-   4. Royal Velvet Reception Schedule & Venue (compact & crisp!)
-   ===================================================================== */
-
-.celebration {
-  position: relative;
-  padding: clamp(2.8rem, 5.5vw, 4.8rem) 0;
-  background: radial-gradient(760px 460px at 80% 35%, var(--maroon) 0%, var(--maroon-deep) 56%, var(--maroon-void) 100%);
-  color: var(--silk);
-  overflow: hidden;
-}
-.celebration__lattice {
-  position: absolute;
-  inset: 0;
-  opacity: 0.12;
-  background-image:
-    repeating-linear-gradient(45deg, transparent 0 28px, rgba(236, 206, 131, 0.4) 28px 29px),
-    repeating-linear-gradient(-45deg, transparent 0 28px, rgba(236, 206, 131, 0.4) 28px 29px);
-  pointer-events: none;
-}
-
-.venue-split { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(1.6rem, 4vw, 3.8rem); align-items: center; }
-.venue-name { margin-top: 4px; font-family: var(--font-display); font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 600; color: var(--silk); letter-spacing: 0.03em; line-height: 1.15; }
-.venue-place { margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 1.22rem; color: var(--brass-hi); }
-.venue-meta { margin-top: 10px; font-family: var(--font-serif); font-size: 1.04rem; color: var(--on-dark); line-height: 1.58; }
-.venue-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-
-.venue-map-frame { padding: 8px; border-radius: 20px; border: 1px solid var(--brass-hi); background: rgba(46, 3, 11, 0.65); box-shadow: 0 24px 48px rgba(20, 2, 6, 0.45); }
-.venue-map-frame__clip { overflow: hidden; border-radius: 12px; background: var(--maroon-void); }
-.venue-map-frame iframe { display: block; width: 100%; height: clamp(220px, 28vw, 300px); border: 0; }
-
-/* =====================================================================
-   5. Scroll-Geared Brass Khatam Clock Countdown
-   ===================================================================== */
-
-.countdown {
-  position: relative;
-  padding: clamp(2.8rem, 5.2vw, 4.8rem) 0;
-  background: radial-gradient(680px 380px at 50% 50%, var(--silk-light) 0%, var(--silk) 100%);
-  text-align: center;
-  overflow: hidden;
-}
-.countdown__wheel-wrap { position: absolute; left: 50%; top: 50%; width: min(88vw, 440px); transform: translate(-50%, -50%); pointer-events: none; }
-.countdown__watermark-wheel { width: 100%; max-width: none; opacity: 0.22; will-change: transform; transform: rotate(var(--wheel-deg, 0deg)); }
-@keyframes spinCentered { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
-
-.countdown__head { margin-bottom: clamp(1.5rem, 3vw, 2.4rem); }
-
-.dial-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.7rem, 2.2vw, 1.6rem); max-width: 760px; margin-inline: auto; }
-.dial-tile {
-  padding: clamp(1.1rem, 2.5vw, 1.7rem) 0.4rem clamp(0.9rem, 2vw, 1.3rem);
-  border-radius: 999px 999px 20px 20px;
+  padding: clamp(2rem, 4vw, 2.9rem) clamp(1.4rem, 3vw, 2.3rem);
+  border-radius: 140px 140px 26px 26px;
   background: rgba(252, 247, 235, 0.94);
   border: 1px solid var(--line-gold);
-  box-shadow: 0 18px 36px -22px var(--elev-warm), inset 0 0 0 4px var(--silk-light), inset 0 0 0 5px var(--line-gold-soft);
-  will-change: transform;
-  transform: translate3d(0, var(--py, 0px), 0);
+  box-shadow: 0 26px 54px -22px var(--elev-warm), inset 0 0 0 5px var(--silk-light), inset 0 0 0 6px var(--line-gold-soft);
+  backdrop-filter: blur(4px);
 }
-.dial-tile strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.2rem, 6.2vw, 4rem); line-height: 0.96; color: var(--maroon-deep); font-variant-numeric: lining-nums tabular-nums; }
-.dial-tile strong.is-tick { animation: tickDrop 0.25s var(--ease); }
-@keyframes tickDrop { 0% { opacity: 0.25; transform: translateY(-8px); } 100% { opacity: 1; transform: translateY(0); } }
-.dial-tile span { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--brass-dark); }
-.countdown-done { margin-top: 16px; font-family: var(--font-script); font-size: 2.6rem; color: var(--maroon); }
-.countdown__note { margin-top: 16px; font-family: var(--font-serif); font-style: italic; font-size: 1.02rem; color: var(--ink-soft); }
+.scrap--groom { transform: rotate(-2.4deg) translate3d(-6px, var(--py, 0px), 0); }
+.scrap--bride { transform: rotate(2.2deg) translate3d(6px, var(--py, 0px), 0); }
 
-/* Seamless match between #families light silk background and top of arch frieze */
-.houses .arch-frieze--to-maroon { background-color: var(--silk-light); }
+.scrap-rose { position: absolute; width: clamp(82px, 24%, 124px); z-index: 5; pointer-events: none; }
+.scrap-rose--tl { left: -16px; top: -18px; }
+.scrap-rose--br { right: -16px; bottom: -18px; }
+.scrap-rose--br img { transform: scale(-1, -1); }
+
+.scrap__role { font-family: var(--font-serif); font-style: italic; font-size: 1.04rem; color: var(--brass-dark); }
+.scrap__name { margin-top: 4px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.46rem, 3vw, 2rem); color: var(--maroon-deep); letter-spacing: 0.03em; }
+.scrap__line { display: block; width: 46px; height: 1px; background: var(--brass); margin: 10px auto; }
+.scrap__rel { font-family: var(--font-serif); font-style: italic; font-size: 0.96rem; color: var(--brass-dark); }
+.scrap__parents { margin-top: 2px; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.14rem, 2.2vw, 1.34rem); color: var(--ink); }
+.scrap__home { margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--ink-soft); }
+
+.collage .arch-frieze--to-maroon { background-color: var(--silk-light); }
+
+.sharing-ribbon { position: relative; overflow: hidden; padding: clamp(2rem, 4vw, 3rem) 1.5rem; text-align: center; background: radial-gradient(640px 260px at 50% 50%, var(--maroon) 0%, var(--maroon-deep) 72%); color: var(--silk); }
+.sharing-ghost { position: absolute; right: -2%; top: 50%; transform: translateY(-50%) rotate(-8deg); font-family: var(--font-script); font-size: clamp(6rem, 22vw, 12rem); color: rgba(236, 206, 131, 0.07); pointer-events: none; user-select: none; }
+.sharing-ribbon__vine { width: min(76%, 300px); margin: 0 auto 8px; filter: drop-shadow(0 8px 14px rgba(18, 1, 5, 0.45)); position: relative; z-index: 2; }
+.sharing-ribbon__kicker { font-family: var(--font-serif); font-style: italic; font-size: 1.06rem; color: var(--brass-hi); position: relative; z-index: 2; }
+.sharing-ribbon__names { margin-top: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 36px; font-family: var(--font-script); font-size: clamp(2.1rem, 5.4vw, 2.9rem); color: var(--silk); position: relative; z-index: 2; }
+.tilt-name-l { display: inline-block; transform: rotate(-2.5deg); }
+.tilt-name-r { display: inline-block; transform: rotate(2.2deg); }
 
 /* =====================================================================
-   5. Editorial Colophon Footer
+   3. Dreamy Venue Section (Tilted Polaroid Map + Brass Pin)
    ===================================================================== */
 
-.colophon { padding: clamp(2.6rem, 4.8vw, 3.8rem) 0 clamp(3.8rem, 4.8vw, 3.2rem); background: linear-gradient(180deg, var(--maroon-deep) 0%, var(--maroon-void) 100%); color: var(--silk); }
-.colophon__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.6rem, 4vw, 3.6rem); align-items: end; }
+.venue-dream { position: relative; padding: clamp(3rem, 5.8vw, 5rem) 0; background: radial-gradient(760px 460px at 78% 35%, var(--maroon) 0%, var(--maroon-deep) 56%, var(--maroon-void) 100%); color: var(--silk); overflow: hidden; }
+.venue-mist { position: absolute; width: 320px; height: 320px; top: -80px; left: -60px; border-radius: 50%; background: rgba(236, 206, 131, 0.14); filter: blur(50px); pointer-events: none; }
+.venue-dream__lantern { position: absolute; right: 6px; top: -12px; width: clamp(54px, 7vw, 82px); animation: swingStrongR 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; z-index: 3; }
+
+.venue-split { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 4.5vw, 4rem); align-items: center; }
+.venue-name { margin-top: 4px; font-family: var(--font-display); font-size: clamp(1.85rem, 4.2vw, 2.7rem); font-weight: 600; color: var(--silk); letter-spacing: 0.03em; line-height: 1.15; }
+.venue-place { margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 1.28rem; color: var(--brass-hi); }
+.venue-meta { margin-top: 10px; font-family: var(--font-serif); font-size: 1.06rem; color: var(--on-dark); line-height: 1.6; }
+.venue-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+.polaroid-map {
+  position: relative;
+  padding: 18px 12px 18px;
+  border-radius: 16px;
+  background: var(--silk-light);
+  box-shadow: 0 32px 60px rgba(18, 2, 6, 0.55);
+  transform: none;
+  transition: transform 0.45s var(--ease);
+}
+.polaroid-map:hover { transform: translateY(-4px); }
+.polaroid-pin { position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 16px; height: 16px; background: linear-gradient(135deg, #FFF3CA, var(--brass), var(--brass-dark)); box-shadow: 0 6px 12px rgba(18, 2, 6, 0.5); z-index: 5; }
+.polaroid-map__clip { overflow: hidden; border-radius: 10px; background: var(--maroon-void); }
+.polaroid-map iframe { display: block; width: 100%; height: clamp(220px, 28vw, 290px); border: 0; }
+.polaroid-caption { margin-top: 10px; text-align: center; font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--maroon-deep); }
+
+/* =====================================================================
+   4. Scattered Constellation Countdown Orbs (Zero Soldier Grid!)
+   ===================================================================== */
+
+.countdown { position: relative; padding: clamp(3rem, 5.5vw, 5rem) 0; background: radial-gradient(640px 380px at 30% 60%, var(--blush), transparent 72%), var(--silk); text-align: center; overflow: hidden; }
+.countdown__wheel-wrap { position: absolute; right: -12%; top: 50%; width: min(90vw, 480px); transform: translateY(-50%); pointer-events: none; }
+.countdown__watermark-wheel { width: 100%; max-width: none; opacity: 0.22; will-change: transform; transform: rotate(var(--wheel-deg, 0deg)); }
+.countdown-corner { position: absolute; left: -16px; bottom: -16px; width: clamp(92px, 22vw, 150px); opacity: 0.85; pointer-events: none; }
+.countdown-corner img { transform: scaleY(-1); }
+
+@keyframes spinCentered { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.countdown__head { margin-bottom: clamp(1.8rem, 3.6vw, 2.6rem); position: relative; z-index: 2; }
+
+.constellation {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(0.8rem, 2.5vw, 1.8rem);
+  max-width: 780px;
+  margin-inline: auto;
+  padding-block: 10px;
+}
+
+.orb {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 32% 28%, #FFFDF6 0%, var(--silk-light) 64%, var(--silk-mid) 100%);
+  border: 1px solid var(--brass);
+  box-shadow: 0 22px 42px -20px var(--elev-warm), inset 0 0 0 5px rgba(252, 247, 235, 0.9), inset 0 0 0 6px var(--line-gold-soft);
+  will-change: transform;
+}
+.orb--a { transform: rotate(-5deg) translateY(-10px) translate3d(0, var(--py, 0px), 0); }
+.orb--b { transform: rotate(4deg) translateY(14px) scale(0.94) translate3d(0, var(--py, 0px), 0); }
+.orb--c { transform: rotate(-3.5deg) translateY(-8px) scale(0.96) translate3d(0, var(--py, 0px), 0); }
+.orb--d { transform: rotate(5deg) translateY(12px) translate3d(0, var(--py, 0px), 0); }
+
+.orb strong { display: block; font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 0.95; color: var(--maroon-deep); font-variant-numeric: lining-nums tabular-nums; }
+.orb strong.is-tick { animation: tickDrop 0.25s var(--ease); }
+@keyframes tickDrop { 0% { opacity: 0.25; transform: translateY(-8px); } 100% { opacity: 1; transform: translateY(0); } }
+.orb span { margin-top: 4px; font-family: var(--font-serif); font-style: italic; font-size: 0.94rem; color: var(--brass-dark); }
+
+.countdown-done { margin-top: 16px; font-family: var(--font-script); font-size: 2.6rem; color: var(--maroon); }
+.countdown__note { margin-top: 22px; font-family: var(--font-serif); font-style: italic; font-size: 1.04rem; color: var(--ink-soft); }
+
+/* =====================================================================
+   5. Dreamy Velvet Sign-Off Footer
+   ===================================================================== */
+
+.colophon { position: relative; overflow: hidden; padding: clamp(2.8rem, 5vw, 4rem) 0 clamp(4rem, 5vw, 3.2rem); background: linear-gradient(180deg, var(--maroon-deep) 0%, var(--maroon-void) 100%); color: var(--silk); }
+.colophon-ghost { position: absolute; right: -4%; bottom: -8%; font-family: var(--font-script); font-size: clamp(7rem, 24vw, 15rem); color: rgba(236, 206, 131, 0.055); transform: rotate(-6deg); pointer-events: none; user-select: none; }
+.colophon__grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.6rem, 4vw, 3.6rem); align-items: end; }
 .colophon__mono { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3.2rem); color: var(--brass-hi); line-height: 1; letter-spacing: 0.06em; }
 .colophon__mono em { font-family: var(--font-serif); font-style: italic; font-size: 1.08em; padding: 0 0.08em; color: var(--silk); }
 .colophon__names { margin-top: 8px; font-family: var(--font-serif); font-size: clamp(1.24rem, 2.4vw, 1.6rem); color: var(--silk); }
@@ -751,7 +605,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-align: left;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   color: var(--on-dark);
   transition: color 0.2s ease, padding-left 0.2s var(--ease);
 }
@@ -759,105 +613,59 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .colophon__links a:hover { color: var(--brass-hi); padding-left: 8px; }
 
 /* =====================================================================
-   Choreographed Text, Title & Card Entry Animations
+   Choreographed Entry Animations (GPU-safe, zero skipped observers!)
    ===================================================================== */
 
-/* Staggered Hero cascade when velvet curtains part */
-.js [data-hero-step] {
-  opacity: 0;
-  transform: translateY(18px);
-  filter: blur(4px);
-  transition: opacity 0.85s var(--ease), transform 0.95s var(--ease), filter 0.85s var(--ease);
-}
+.js [data-hero-step] { opacity: 0; transform: translateY(18px); filter: blur(4px); transition: opacity 0.85s var(--ease), transform 0.95s var(--ease), filter 0.85s var(--ease); }
 .js body.is-entered [data-hero-step] { opacity: 1; transform: none; filter: none; }
-.js body.is-entered [data-hero-step="1"] { transition-delay: 260ms; }
-.js body.is-entered [data-hero-step="2"] { transition-delay: 390ms; }
-.js body.is-entered [data-hero-step="3"] { transition-delay: 520ms; }
-.js body.is-entered [data-hero-step="4"] { transition-delay: 680ms; }
-.js body.is-entered [data-hero-step="5"] { transition-delay: 840ms; }
-.js body.is-entered [data-hero-step="6"] { transition-delay: 980ms; }
+.js body.is-entered [data-hero-step].hero-script { transform: rotate(-3.2deg); }
+.js body.is-entered [data-hero-step].hero-date-float { transform: rotate(-1.2deg); }
+.js body.is-entered [data-hero-step="1"] { transition-delay: 240ms; }
+.js body.is-entered [data-hero-step="2"] { transition-delay: 360ms; }
+.js body.is-entered [data-hero-step="3"] { transition-delay: 480ms; }
+.js body.is-entered [data-hero-step="4"] { transition-delay: 640ms; }
+.js body.is-entered [data-hero-step="5"] { transition-delay: 790ms; }
+.js body.is-entered [data-hero-step="6"] { transition-delay: 930ms; }
 
-/* Scroll-triggered text/title/element choreography */
-.js [data-anim] {
-  opacity: 0;
-  will-change: transform, opacity, clip-path, filter;
-  transition:
-    opacity 0.85s var(--ease) var(--d, 0ms),
-    transform 0.9s var(--ease) var(--d, 0ms),
-    filter 0.85s var(--ease) var(--d, 0ms),
-    clip-path 0.9s var(--ease) var(--d, 0ms);
-}
-.js [data-anim="rise"] { transform: translateY(24px); }
-.js [data-anim="bloom"] { transform: translateY(16px) scale(0.95); filter: blur(6px); }
+.js [data-anim] { opacity: 0; will-change: transform, opacity, filter; transition: opacity 0.85s var(--ease) var(--d, 0ms), transform 0.9s var(--ease) var(--d, 0ms), filter 0.85s var(--ease) var(--d, 0ms); }
+.js [data-anim="rise"] { transform: translateY(22px); }
+.js [data-anim="bloom"] { transform: translateY(16px) scale(0.94); filter: blur(5px); }
 .js [data-anim="unveil"] { transform: translateY(22px) scale(0.97); filter: blur(4px); }
-.js [data-anim="glide-l"] { transform: translateX(-28px) rotate(-1.6deg); }
-.js [data-anim="glide-r"] { transform: translateX(28px) rotate(1.6deg); }
+.js [data-anim="glide-l"] { transform: translateX(-28px) rotate(-5deg); }
+.js [data-anim="glide-r"] { transform: translateX(28px) rotate(5deg); }
 .js [data-anim="draw"] { transform: scaleX(0.12); transform-origin: center; }
 
-.js [data-anim].is-in {
-  opacity: 1;
-  filter: none;
-  clip-path: inset(0 0 0 0);
-  transform: translate3d(0, var(--py, 0px), 0);
-}
-.js [data-anim="draw"].is-in { transform: scaleX(1) translate3d(0, var(--py, 0px), 0); }
+.js [data-anim].is-in { opacity: 1; filter: none; }
+.js [data-anim="rise"].is-in,
+.js [data-anim="unveil"].is-in,
+.js [data-anim="bloom"].is-in { transform: none; }
+.js [data-anim="draw"].is-in { transform: scaleX(1); }
+.js .scrap--groom.is-in { transform: rotate(-2.4deg) translate3d(-6px, var(--py, 0px), 0); }
+.js .scrap--bride.is-in { transform: rotate(2.2deg) translate3d(6px, var(--py, 0px), 0); }
+.js .polaroid-map.is-in { transform: none; }
+.js .orb--a.is-in { transform: rotate(-5deg) translateY(-10px) translate3d(0, var(--py, 0px), 0); }
+.js .orb--b.is-in { transform: rotate(4deg) translateY(14px) scale(0.94) translate3d(0, var(--py, 0px), 0); }
+.js .orb--c.is-in { transform: rotate(-3.5deg) translateY(-8px) scale(0.96) translate3d(0, var(--py, 0px), 0); }
+.js .orb--d.is-in { transform: rotate(5deg) translateY(12px) translate3d(0, var(--py, 0px), 0); }
 
 /* Toast */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
-  z-index: 150;
-  max-width: min(92vw, 400px);
-  padding: 12px 24px;
-  clip-path: var(--cartouche-clip);
-  background: var(--maroon-void);
-  color: var(--brass-hi);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1rem;
-  text-align: center;
-  transform: translate(-50%, 16px);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
-}
+.toast { position: fixed; left: 50%; bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)); z-index: 150; max-width: min(92vw, 400px); padding: 12px 24px; clip-path: var(--cartouche-clip); background: var(--maroon-void); color: var(--brass-hi); font-family: var(--font-serif); font-style: italic; font-size: 1rem; text-align: center; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: transform 0.35s var(--ease), opacity 0.35s var(--ease); }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 /* =====================================================================
-   Mobile-First Refinements
+   Mobile Refinements (Asymmetrical Dreamy Flow on Phones!)
    ===================================================================== */
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
-  .hero-left {
-    min-height: 92dvh;
-    padding: 3.4rem 1.3rem 5rem;
-    text-align: center;
-    justify-content: center;
-    background:
-      radial-gradient(460px 360px at 50% 18%, #FFFDF6 0%, transparent 72%),
-      radial-gradient(520px 420px at 50% 92%, rgba(232, 204, 150, 0.58) 0%, transparent 74%),
-      var(--silk);
-  }
-  .hero-mob-lantern { display: block; position: absolute; top: -8px; width: 62px; z-index: 2; }
-  .hero-mob-lantern--l { left: 8px; animation: swingStrongL 3s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-  .hero-mob-lantern--r { right: 8px; width: 54px; animation: swingStrongR 3.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-  .hero-mob-spray-wrap { display: block; position: absolute; left: 50%; bottom: -16px; width: min(110%, 480px); transform: translate3d(-50%, var(--py, 0px), 0) rotate(var(--pr, 0deg)); z-index: 1; }
-  .hero-mob-spray { width: 100%; max-width: none; filter: drop-shadow(0 16px 22px var(--elev-floral)); }
+  .hero { min-height: 92dvh; padding: 4.2rem 1.4rem 5.4rem; }
+  .hero-stage { grid-template-columns: minmax(0, 1fr); }
+  .hero-jharokha { display: none; }
+  .hero-content { text-align: left; }
+  .hero-script { font-size: clamp(4.3rem, 20vw, 5.8rem); }
+  .hero-date-float { margin-top: 22px; }
+  .hero-actions { justify-content: flex-start; }
 
-  .hero-bismillah { text-align: center; }
-  .hero-bismillah-en { margin-inline: auto; max-width: 30ch; font-size: 0.94rem; }
-  .hero-script { margin: 2px auto 0; font-size: clamp(4.2rem, 19vw, 5.6rem); }
-  .hero-names { flex-direction: column; align-items: center; gap: 0; margin-top: 8px; }
-  .hero-and { line-height: 1.05; margin: 2px 0; }
-  .hero-date-plaque { width: min(100%, 340px); padding: 14px 18px; }
-  .hero-actions { justify-content: center; }
-  .hero-left__venue { margin-top: 16px; }
-  .hero-right { display: none; }
-  .hero-vertical-tag { display: none; }
-
-  .houses__grid { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  .collage__scatter { grid-template-columns: minmax(0, 1fr); max-width: 390px; gap: 1.8rem; padding-inline: 10px; }
   .venue-split { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .venue-btns { justify-content: center; }
   .colophon__grid { grid-template-columns: minmax(0, 1fr); }
@@ -866,15 +674,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 600px) {
   .audio-medallion { right: 0.9rem; bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px)); padding: 0; width: 44px; height: 44px; justify-content: center; }
   .audio-medallion #musicToggleLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .dial-row { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 330px; gap: 14px; }
-  .sharing-strip__names { flex-direction: column; gap: 4px; }
-  .jharokha__lantern--l { left: -8px; width: 52px; top: -54px; }
-  .jharokha__lantern--r { right: -8px; width: 44px; top: -38px; }
+  .constellation { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 320px; gap: 18px 20px; }
+  .orb--a { transform: rotate(-6deg) translateY(-6px); }
+  .orb--b { transform: rotate(5deg) translateY(16px) scale(0.92); }
+  .orb--c { transform: rotate(-4deg) translateY(-4px) scale(0.95); }
+  .orb--d { transform: rotate(6deg) translateY(12px); }
+  .sharing-ribbon__names { flex-direction: column; gap: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .ambient-canvas, .silk-grain { display: none !important; }
-  .js [data-anim], .js [data-hero-step] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+  .js [data-anim], .js [data-hero-step] { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
