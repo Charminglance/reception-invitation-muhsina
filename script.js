@@ -1,5 +1,9 @@
 /* =====================================================================
-   Aqheel Ahamed & Muhsina — Royal Reception Editorial JS
+   Aqheel Ahamed & Muhsina — Reception JS
+   - Palace foyer crushed-velvet curtain reveal
+   - Soft chandelier bokeh & velvety petals (no harsh dot explosions)
+   - GPU-safe scroll parallax + floral depth drift + scroll-geared Khatam wheel
+   - Smooth audio fade, live countdown, ICS calendar & share utilities
    ===================================================================== */
 (function () {
   'use strict';
@@ -8,7 +12,7 @@
   var page = document.getElementById('page');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Smooth Audio ---------- */
+  /* ---------- Smooth Audio Fade ---------- */
   var music = document.getElementById('bgMusic');
   var musicToggle = document.getElementById('musicToggle');
   var musicLabel = document.getElementById('musicToggleLabel');
@@ -85,99 +89,125 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3200);
   }
 
-  /* ---------- Ambient Gold Zari Embers & Maroon Petals ---------- */
-  var canvas = document.getElementById('emberCanvas');
+  /* ---------- Soft Chandelier Bokeh & Velvety Wine-Maroon Petals ---------- */
+  var canvas = document.getElementById('ambientCanvas');
   var ctx = canvas && !reduceMotion ? canvas.getContext('2d') : null;
   var vw = innerWidth, vh = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
-  var embers = [], bursts = [];
+  var motes = [];
+  var scrollWind = 0;
+
+  var PETALS = [
+    { fill: '#6B0E20', hi: '#A4233C' },
+    { fill: '#4A0714', hi: '#82142B' },
+    { fill: '#E8C574', hi: '#FFF3CC' }
+  ];
 
   function resize() {
     if (!ctx) return;
     vw = innerWidth; vh = innerHeight;
-    canvas.width = vw * dpr; canvas.height = vh * dpr;
-    canvas.style.width = vw + 'px'; canvas.style.height = vh + 'px';
+    canvas.width = Math.floor(vw * dpr);
+    canvas.height = Math.floor(vh * dpr);
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function makeEmber(randY) {
-    var isSpark = Math.random() < 0.7;
+  function makeMote(randY) {
+    var isBokeh = Math.random() < 0.45;
+    if (isBokeh) {
+      return {
+        kind: 'bokeh',
+        x: Math.random() * vw,
+        y: randY ? Math.random() * vh : vh + 24,
+        r: 4 + Math.random() * 14,
+        vy: -(0.12 + Math.random() * 0.25),
+        vx: (Math.random() - 0.5) * 0.16,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.08 + Math.random() * 0.16
+      };
+    }
+    var pal = PETALS[Math.floor(Math.random() * PETALS.length)];
     return {
-      spark: isSpark,
+      kind: 'petal',
       x: Math.random() * vw,
-      y: randY ? Math.random() * vh : vh + 16,
-      r: isSpark ? 1 + Math.random() * 2.1 : 5 + Math.random() * 6,
-      vy: isSpark ? -(0.18 + Math.random() * 0.4) : 0.4 + Math.random() * 0.55,
-      vx: (Math.random() - 0.5) * 0.3,
+      y: randY ? Math.random() * vh : -20,
+      size: 5 + Math.random() * 7.5,
+      vy: 0.36 + Math.random() * 0.62,
+      swayAmp: 0.45 + Math.random() * 0.85,
+      swayFreq: 0.008 + Math.random() * 0.011,
       phase: Math.random() * Math.PI * 2,
       rot: Math.random() * Math.PI * 2,
-      alpha: isSpark ? 0.25 + Math.random() * 0.5 : 0.42 + Math.random() * 0.3,
-      color: isSpark ? '#ECCE83' : (Math.random() < 0.6 ? '#6B0E20' : '#C9963B')
+      vrot: (Math.random() - 0.5) * 0.028,
+      tilt: Math.random() * Math.PI * 2,
+      vtilt: 0.016 + Math.random() * 0.022,
+      fill: pal.fill,
+      hi: pal.hi,
+      alpha: 0.42 + Math.random() * 0.32
     };
   }
 
-  function spawnBurst(cx, cy, count) {
-    if (!ctx) return;
-    canvas.classList.add('is-bursting');
-    setTimeout(function () { canvas.classList.remove('is-bursting'); }, 2200);
-    for (var i = 0; i < (count || 46); i++) {
-      var a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-      var sp = 2 + Math.random() * 5.8;
-      bursts.push({
-        x: cx, y: cy,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 1.5,
-        r: 1.8 + Math.random() * 2.8,
-        life: 1,
-        decay: 0.009 + Math.random() * 0.008,
-        color: i % 3 === 0 ? '#FFE7A3' : (i % 3 === 1 ? '#C9963B' : '#8D172E')
-      });
-    }
+  function drawPetal(p) {
+    var s = p.size;
+    var scaleY = 0.36 + Math.abs(Math.cos(p.tilt)) * 0.64;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.scale(1, scaleY);
+    ctx.globalAlpha = p.alpha;
+    var g = ctx.createRadialGradient(-s * 0.2, -s * 0.2, 0.5, 0, 0, s);
+    g.addColorStop(0, p.hi);
+    g.addColorStop(1, p.fill);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(0, -s);
+    ctx.bezierCurveTo(s * 0.85, -s * 0.65, s * 0.9, s * 0.55, 0, s * 0.95);
+    ctx.bezierCurveTo(-s * 0.9, s * 0.55, -s * 0.85, -s * 0.65, 0, -s);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
 
   var t = 0;
-  function loop() {
+  function render() {
     if (!ctx) return;
     t++;
+    scrollWind *= 0.92;
     ctx.clearRect(0, 0, vw, vh);
-    for (var i = 0; i < embers.length; i++) {
-      var e = embers[i];
-      e.x += e.vx + Math.sin(t * 0.015 + e.phase) * 0.28;
-      e.y += e.vy;
-      if (e.spark && e.y < -18) embers[i] = makeEmber(false);
-      if (!e.spark && e.y > vh + 24) { e.y = -18; e.x = Math.random() * vw; }
-      ctx.save();
-      ctx.globalAlpha = e.alpha * (e.spark ? (0.4 + Math.sin(t * 0.05 + e.phase) * 0.6) : 1);
-      ctx.fillStyle = e.color;
-      ctx.beginPath();
-      if (e.spark) ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-      else { ctx.translate(e.x, e.y); ctx.rotate(e.rot + t * 0.012); ctx.ellipse(0, 0, e.r, e.r * 0.55, 0, 0, Math.PI * 2); }
-      ctx.fill();
-      ctx.restore();
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      if (m.kind === 'bokeh') {
+        m.x += m.vx + Math.sin(t * 0.01 + m.phase) * 0.2 + scrollWind * 0.22;
+        m.y += m.vy;
+        if (m.y < -30) motes[i] = makeMote(false);
+        var grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+        grad.addColorStop(0, 'rgba(255, 232, 168, ' + (m.alpha * (0.65 + Math.sin(t * 0.03 + m.phase) * 0.35)).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(236, 206, 131, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        m.x += Math.sin(t * m.swayFreq + m.phase) * m.swayAmp + scrollWind * 0.4;
+        m.y += m.vy + Math.abs(scrollWind) * 0.07;
+        m.rot += m.vrot + scrollWind * 0.005;
+        m.tilt += m.vtilt;
+        if (m.y > vh + 24) motes[i] = makeMote(false);
+        if (m.x < -24) m.x = vw + 18;
+        if (m.x > vw + 24) m.x = -18;
+        drawPetal(m);
+      }
     }
-    for (var j = bursts.length - 1; j >= 0; j--) {
-      var b = bursts[j];
-      b.vx *= 0.96; b.vy = b.vy * 0.96 + 0.075;
-      b.x += b.vx; b.y += b.vy; b.life -= b.decay;
-      if (b.life <= 0) { bursts.splice(j, 1); continue; }
-      ctx.save();
-      ctx.globalAlpha = b.life;
-      ctx.fillStyle = b.color;
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-    requestAnimationFrame(loop);
+    requestAnimationFrame(render);
   }
 
   if (ctx) {
     resize();
-    for (var k = 0; k < (vw < 640 ? 22 : 34); k++) embers.push(makeEmber(true));
+    for (var k = 0; k < (vw < 640 ? 20 : 30); k++) motes.push(makeMote(true));
     addEventListener('resize', resize);
-    requestAnimationFrame(loop);
+    requestAnimationFrame(render);
   }
 
-  /* ---------- Palace Foyer Curtain Opening ---------- */
+  /* ---------- Palace Foyer Curtain Reveal (clean warm backlight, no harsh dot bursts) ---------- */
   var foyer = document.getElementById('foyerStage');
   var openBtn = document.getElementById('openFoyer');
   var replayBtn = document.getElementById('replayFoyer');
@@ -198,15 +228,11 @@
   function openFoyer() {
     if (!foyer) return;
     clearTimers();
-    if (openBtn) {
-      var r = openBtn.getBoundingClientRect();
-      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 48);
-    }
     foyer.classList.add('is-open');
     playMusic();
     unlock();
-    timers.push(setTimeout(function () { foyer.classList.add('is-done'); }, 1520));
-    timers.push(setTimeout(function () { foyer.hidden = true; }, 2400));
+    timers.push(setTimeout(function () { foyer.classList.add('is-done'); }, 1550));
+    timers.push(setTimeout(function () { foyer.hidden = true; }, 2450));
   }
   function replayFoyer() {
     if (!foyer) return;
@@ -227,14 +253,53 @@
   }
   if (replayBtn) replayBtn.addEventListener('click', replayFoyer);
 
-  /* ---------- Scroll Hairline & Reveals ---------- */
+  /* ---------- rAF Scroll Hairline, 3D Floral Parallax & Scroll-Geared Khatam Wheel ---------- */
   var scrollFill = document.getElementById('scrollFill');
-  addEventListener('scroll', function () {
-    if (!scrollFill) return;
-    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    scrollFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, scrollY / max)).toFixed(4) + ')';
-  }, { passive: true });
+  var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  var wheelEl = document.getElementById('scrollWheel');
+  var lastY = scrollY || 0;
+  var scrollRaf = null;
 
+  function updateScroll() {
+    scrollRaf = null;
+    var y = scrollY || pageYOffset || 0;
+    scrollWind = Math.max(-6, Math.min(6, scrollWind + (y - lastY) * 0.07));
+    lastY = y;
+
+    if (scrollFill) {
+      var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      scrollFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, y / max)).toFixed(4) + ')';
+    }
+
+    if (!reduceMotion) {
+      var mid = innerHeight * 0.5;
+      var damp = innerWidth < 640 ? 0.65 : 1;
+      for (var i = 0; i < parallaxEls.length; i++) {
+        var el = parallaxEls[i];
+        var speed = (parseFloat(el.getAttribute('data-parallax')) || 0) * damp;
+        var rect = el.getBoundingClientRect();
+        var dist = rect.top + rect.height * 0.5 - mid;
+        var shift = Math.max(-52, Math.min(52, dist * speed));
+        el.style.setProperty('--py', shift.toFixed(1) + 'px');
+        var drift = parseFloat(el.getAttribute('data-floral-drift'));
+        if (drift) {
+          var rot = Math.max(-6, Math.min(6, dist * 0.012 * drift));
+          el.style.setProperty('--pr', rot.toFixed(2) + 'deg');
+        }
+      }
+
+      if (wheelEl) {
+        wheelEl.style.setProperty('--wheel-deg', (y * 0.09).toFixed(2) + 'deg');
+      }
+    }
+  }
+
+  addEventListener('scroll', function () {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
+  }, { passive: true });
+  updateScroll();
+
+  /* ---------- Soft Reveals ---------- */
   var reveals = document.querySelectorAll('[data-reveal]');
   if (reduceMotion || !('IntersectionObserver' in window)) {
     reveals.forEach(function (el) { el.classList.add('is-in'); });
@@ -243,7 +308,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); obs.unobserve(en.target); }
       });
-    }, { threshold: 0.02, rootMargin: '0px 0px 80px 0px' });
+    }, { threshold: 0.02, rootMargin: '0px 0px 90px 0px' });
     reveals.forEach(function (el) { obs.observe(el); });
   }
 

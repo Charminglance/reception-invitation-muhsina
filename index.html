@@ -13,22 +13,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script>document.documentElement.classList.add('js');</script>
   <noscript><style>.foyer-stage{display:none!important}body.is-locked{overflow:auto!important}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-locked">
 
-  <!-- Subtle raw-silk micro-grain -->
+  <!-- Raw silk micro-grain -->
   <div class="silk-grain" aria-hidden="true"></div>
 
-  <!-- Drifting antique-gold embers & maroon petals (stays behind keyhole card text) -->
-  <canvas id="emberCanvas" class="ember-canvas" aria-hidden="true"></canvas>
+  <!-- Soft chandelier bokeh light motes & velvety petals (no harsh dot bursts) -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
-  <!-- Minimal top antique-gold scroll hairline -->
+  <!-- Minimal top antique-gold scroll filament -->
   <div class="scroll-hairline" aria-hidden="true"><span id="scrollFill"></span></div>
 
-  <!-- ============ Palace Foyer Curtain Opening ============ -->
+  <!-- ============ Palace Foyer Crushed-Velvet Curtain Opening ============ -->
   <div class="foyer-stage" id="foyerStage" role="dialog" aria-modal="true" aria-label="Enter the Reception invitation of Aqheel Ahamed and Muhsina">
     <div class="foyer-backlight" aria-hidden="true"></div>
 
@@ -55,18 +55,28 @@
     </div>
 
     <div class="foyer-card" id="foyerCard">
-      <img class="foyer-lantern" src="assets/fanous-lantern.svg" alt="" width="76" height="164" aria-hidden="true">
+      <div class="lantern-rig lantern-rig--foyer" aria-hidden="true">
+        <span class="lantern-rig__halo"></span>
+        <img src="assets/fanous-lantern.svg" alt="" width="64" height="138">
+      </div>
       <p class="foyer-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p class="foyer-date">29 December 2026</p>
-      <div class="foyer-rule" aria-hidden="true"></div>
+      <div class="foyer-ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 12" width="104" height="11" fill="none">
+          <path d="M2 6H48M72 6H118" stroke="#C9963B" stroke-width="0.9"/>
+          <path d="M60 1L65 6L60 11L55 6Z" stroke="#C9963B" stroke-width="1" fill="#ECCE83"/>
+        </svg>
+      </div>
       <p class="foyer-couple">Aqheel Ahamed<br><span>&amp;</span> Muhsina</p>
       <p class="foyer-venue">The Vaz Arena, Nilambur</p>
-      <button class="foyer-enter" id="openFoyer" type="button">Open invitation</button>
+      <button class="cartouche-btn cartouche-btn--maroon foyer-enter" id="openFoyer" type="button">
+        <span class="cartouche-btn__inner">Open invitation</span>
+      </button>
     </div>
   </div>
 
-  <!-- ============ Floating Minimal Audio Toggle ============ -->
-  <button class="audio-pill" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music">
+  <!-- ============ Floating Cultural Sound Medallion ============ -->
+  <button class="audio-medallion" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music">
     <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
     <span id="musicToggleLabel">Sound</span>
   </button>
@@ -74,13 +84,18 @@
   <!-- ============ Main Reception Page ============ -->
   <div id="page" class="site">
 
-    <!-- 1. Mobile-First Lush Reception Hero (55/45 split on laptop, unified arch poster on phone) -->
+    <!-- 1. Hero (Mobile-first lush palace poster · 55/45 split on desktop) -->
     <header class="hero" id="home">
-      <!-- Left / Main Champagne Silk Poster -->
       <div class="hero-left">
-        <!-- Flanking brass fanous lanterns on mobile hero for immediate warmth & depth -->
-        <img class="hero-mob-lantern hero-mob-lantern--l" src="assets/fanous-lantern.svg" alt="" aria-hidden="true">
-        <img class="hero-mob-lantern hero-mob-lantern--r" src="assets/fanous-lantern.svg" alt="" aria-hidden="true">
+        <!-- Flanking actively swinging brass fanous lanterns on mobile -->
+        <div class="lantern-rig hero-mob-lantern hero-mob-lantern--l" aria-hidden="true" data-parallax="0.06">
+          <span class="lantern-rig__halo"></span>
+          <img src="assets/fanous-lantern.svg" alt="">
+        </div>
+        <div class="lantern-rig hero-mob-lantern hero-mob-lantern--r" aria-hidden="true" data-parallax="0.09">
+          <span class="lantern-rig__halo"></span>
+          <img src="assets/fanous-lantern.svg" alt="">
+        </div>
 
         <div class="hero-left__top">
           <p class="hero-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
@@ -97,37 +112,46 @@
             <span class="hero-name">Muhsina</span>
           </div>
 
-          <div class="hero-date-plaque">
+          <div class="hero-date-plaque" data-parallax="-0.03">
             <p class="hero-date-main">Tuesday, <strong>29</strong> December 2026</p>
             <p class="hero-date-sub">11:00 am at The Vaz Arena, Nilambur</p>
             <p class="hero-date-hijri">20 Rajab 1448 AH</p>
           </div>
 
           <div class="hero-actions">
-            <a class="cta cta--fill" href="#celebration">Venue and schedule</a>
-            <button class="cta cta--line" type="button" data-ics>Save the date</button>
+            <a class="cartouche-btn cartouche-btn--maroon" href="#celebration">
+              <span class="cartouche-btn__inner">Venue &amp; schedule</span>
+            </a>
+            <button class="cartouche-btn cartouche-btn--gold-edge" type="button" data-ics>
+              <span class="cartouche-btn__inner">Save the date</span>
+            </button>
           </div>
         </div>
 
-        <div class="hero-left__foot">
-          <span>Vadapuram, Nilambur</span>
-          <a href="#blessing" class="hero-scroll-link">Scroll to read</a>
-        </div>
+        <p class="hero-left__venue">Vadapuram, Nilambur</p>
 
-        <!-- Lush embroidered floral horizon on mobile -->
-        <img class="hero-mob-spray" src="assets/zardosi-spray.webp" alt="" aria-hidden="true">
+        <!-- Foreground floating embroidered floral spray with 3D parallax lift -->
+        <div class="hero-mob-spray-wrap" aria-hidden="true" data-parallax="-0.09" data-floral-drift="0.6">
+          <img class="hero-mob-spray" src="assets/zardosi-spray.webp" alt="">
+        </div>
       </div>
 
-      <!-- Right: Full-Bleed Royal Maroon Velvet Jharokha Showcase -->
+      <!-- Right: Full-Bleed Royal Maroon Velvet Jharokha Showcase (Desktop) -->
       <div class="hero-right">
         <div class="hero-right__lattice" aria-hidden="true"></div>
         <span class="hero-vertical-tag" aria-hidden="true">Walima celebration, December 2026</span>
 
         <div class="jharokha">
-          <img class="jharokha__lantern jharokha__lantern--l" src="assets/fanous-lantern.svg" alt="" aria-hidden="true">
-          <img class="jharokha__lantern jharokha__lantern--r" src="assets/fanous-lantern.svg" alt="" aria-hidden="true">
+          <div class="lantern-rig jharokha__lantern jharokha__lantern--l" aria-hidden="true" data-parallax="0.06">
+            <span class="lantern-rig__halo"></span>
+            <img src="assets/fanous-lantern.svg" alt="">
+          </div>
+          <div class="lantern-rig jharokha__lantern jharokha__lantern--r" aria-hidden="true" data-parallax="0.1">
+            <span class="lantern-rig__halo"></span>
+            <img src="assets/fanous-lantern.svg" alt="">
+          </div>
 
-          <div class="jharokha__frame">
+          <div class="jharokha__frame" data-parallax="-0.025">
             <img class="jharokha__wheel" src="assets/khatam-wheel.svg" alt="" aria-hidden="true">
             <img class="jharokha__wreath" src="assets/zardosi-wreath.webp" alt="" aria-hidden="true">
             <div class="jharokha__monogram">
@@ -136,19 +160,28 @@
             </div>
           </div>
 
-          <img class="jharokha__spray" src="assets/zardosi-spray.webp" alt="" aria-hidden="true">
+          <div class="jharokha__spray-wrap" aria-hidden="true" data-parallax="-0.08">
+            <img class="jharokha__spray" src="assets/zardosi-spray.webp" alt="">
+          </div>
         </div>
       </div>
     </header>
 
+    <!-- Mughal scalloped brass frieze transition (NOT waves, NOT plain line) -->
+    <div class="frieze frieze--silk-to-light" aria-hidden="true"></div>
+
     <main>
 
-      <!-- 2. Illuminated Manuscript Verse Spread (no boxy border, floating embroidered corners) -->
+      <!-- 2. Illuminated Manuscript Verse Spread -->
       <section class="manuscript" id="blessing" aria-labelledby="verse-ref">
-        <img class="manuscript-corner manuscript-corner--tl" src="assets/zardosi-corner.webp" alt="" aria-hidden="true">
-        <img class="manuscript-corner manuscript-corner--br" src="assets/zardosi-corner.webp" alt="" aria-hidden="true">
+        <div class="floral-float manuscript-corner manuscript-corner--tl" aria-hidden="true" data-parallax="0.11" data-floral-drift="-1">
+          <img src="assets/zardosi-corner.webp" alt="">
+        </div>
+        <div class="floral-float manuscript-corner manuscript-corner--br" aria-hidden="true" data-parallax="-0.11" data-floral-drift="1">
+          <img src="assets/zardosi-corner.webp" alt="">
+        </div>
 
-        <div class="manuscript__sheet" data-reveal>
+        <div class="manuscript__sheet" data-reveal data-parallax="-0.02">
           <p class="manuscript__ref" id="verse-ref">Surah Al-Furqan, 25:74</p>
           <p class="manuscript__arabic" lang="ar" dir="rtl">
             رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
@@ -160,7 +193,10 @@
         </div>
       </section>
 
-      <!-- 3. Tactile Soft-Arched Family Plaques (zero 01/02 AI numbers!) -->
+      <!-- Double-gold jaali filigree seam -->
+      <div class="jaali-seam" aria-hidden="true"></div>
+
+      <!-- 3. Soft-Arched Family Plaques -->
       <section class="houses" id="families" aria-labelledby="houses-title">
         <div class="container">
           <div class="houses__intro" data-reveal>
@@ -169,8 +205,10 @@
           </div>
 
           <div class="houses__grid">
-            <article class="house-card" data-reveal>
-              <img class="house-card__corner house-card__corner--bl" src="assets/zardosi-corner.webp" alt="" aria-hidden="true">
+            <article class="house-card" data-reveal data-parallax="-0.03">
+              <div class="floral-float house-card__corner house-card__corner--bl" aria-hidden="true" data-parallax="-0.07">
+                <img src="assets/zardosi-corner.webp" alt="">
+              </div>
               <p class="house__role">The groom’s family</p>
               <h3 class="house__name">Aqheel Ahamed</h3>
               <div class="house__rule" aria-hidden="true"></div>
@@ -179,8 +217,10 @@
               <p class="house__home">Thalappil House, Nilambur R.S, Malappuram</p>
             </article>
 
-            <article class="house-card" data-reveal>
-              <img class="house-card__corner house-card__corner--br" src="assets/zardosi-corner.webp" alt="" aria-hidden="true">
+            <article class="house-card" data-reveal data-parallax="0.03">
+              <div class="floral-float house-card__corner house-card__corner--br" aria-hidden="true" data-parallax="-0.07">
+                <img src="assets/zardosi-corner.webp" alt="">
+              </div>
               <p class="house__role">The bride’s family</p>
               <h3 class="house__name">Muhsina</h3>
               <div class="house__rule" aria-hidden="true"></div>
@@ -191,9 +231,11 @@
           </div>
         </div>
 
-        <!-- Deep Maroon Velvet Sharing Happiness Ribbon -->
+        <!-- Scalloped palace arch transition into Sharing Happiness maroon band -->
+        <div class="arch-frieze arch-frieze--to-maroon" aria-hidden="true"></div>
+
         <div class="sharing-strip" data-reveal>
-          <img class="sharing-strip__vine" src="assets/zardosi-divider.webp" alt="" aria-hidden="true">
+          <img class="sharing-strip__vine" src="assets/zardosi-divider.webp" alt="" aria-hidden="true" data-parallax="-0.04">
           <p class="sharing-strip__kicker">Sharing happiness</p>
           <div class="sharing-strip__names">
             <span>Sherin &amp; Shaefiq</span>
@@ -202,7 +244,10 @@
         </div>
       </section>
 
-      <!-- 4. Royal Velvet Reception Schedule (lantern-node vertical timeline on phone) & Venue -->
+      <!-- Fine antique-gold palace crenellation seam inside maroon -->
+      <div class="jaali-seam jaali-seam--gold" aria-hidden="true"></div>
+
+      <!-- 4. Royal Velvet Reception Schedule & Venue -->
       <section class="celebration" id="celebration" aria-labelledby="celebration-title">
         <div class="celebration__lattice" aria-hidden="true"></div>
         <div class="container">
@@ -240,9 +285,15 @@
               <p class="venue-meta">Tuesday, 29 December 2026 (20 Rajab 1448 AH)<br>Ceremony begins at 11:00 am IST</p>
 
               <div class="venue-btns">
-                <a class="cta cta--gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Vaz%20Arena%2C%20Vadapuram%2C%20Nilambur">Get directions</a>
-                <button class="cta cta--ghost-light" type="button" data-ics>Add to calendar</button>
-                <button class="cta cta--ghost-light" type="button" data-copy-venue>Copy address</button>
+                <a class="cartouche-btn cartouche-btn--gold-fill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Vaz%20Arena%2C%20Vadapuram%2C%20Nilambur">
+                  <span class="cartouche-btn__inner">Get directions</span>
+                </a>
+                <button class="cartouche-btn cartouche-btn--dark-edge" type="button" data-ics>
+                  <span class="cartouche-btn__inner">Add to calendar</span>
+                </button>
+                <button class="cartouche-btn cartouche-btn--dark-edge" type="button" data-copy-venue>
+                  <span class="cartouche-btn__inner">Copy address</span>
+                </button>
               </div>
             </div>
 
@@ -260,9 +311,14 @@
         </div>
       </section>
 
-      <!-- 5. Soft Sculpted Dial Countdown over Rotating Brass Khatam Wheel -->
+      <!-- Inverted Mughal arch-crest transition from maroon into champagne silk -->
+      <div class="arch-frieze arch-frieze--from-maroon" aria-hidden="true"></div>
+
+      <!-- 5. Scroll-Geared Brass Khatam Clock Countdown -->
       <section class="countdown" id="countdown" aria-labelledby="countdown-title">
-        <img class="countdown__watermark-wheel" src="assets/khatam-wheel.svg" alt="" aria-hidden="true">
+        <div class="countdown__wheel-wrap" aria-hidden="true">
+          <img class="countdown__watermark-wheel" id="scrollWheel" src="assets/khatam-wheel.svg" alt="">
+        </div>
 
         <div class="container countdown__inner">
           <div class="countdown__head" data-reveal>
@@ -271,19 +327,19 @@
           </div>
 
           <div class="dial-row" id="countdown-grid" role="timer" aria-label="Time remaining until the Reception" data-reveal>
-            <div class="dial-tile">
+            <div class="dial-tile" data-parallax="-0.03">
               <strong data-unit="days">00</strong>
               <span>Days</span>
             </div>
-            <div class="dial-tile">
+            <div class="dial-tile" data-parallax="0.02">
               <strong data-unit="hours">00</strong>
               <span>Hours</span>
             </div>
-            <div class="dial-tile">
+            <div class="dial-tile" data-parallax="-0.02">
               <strong data-unit="minutes">00</strong>
               <span>Minutes</span>
             </div>
-            <div class="dial-tile">
+            <div class="dial-tile" data-parallax="0.03">
               <strong data-unit="seconds">00</strong>
               <span>Seconds</span>
             </div>
@@ -294,13 +350,21 @@
         </div>
       </section>
 
+      <!-- Scalloped palace arch transition into candlelight dua sanctuary -->
+      <div class="arch-frieze arch-frieze--to-maroon" aria-hidden="true"></div>
+
       <!-- 6. Candlelight Blessing Sanctuary -->
       <section class="dua-sanctuary" id="dua" aria-labelledby="dua-title">
         <div class="dua-arch-halo" aria-hidden="true"></div>
-        <img class="dua-spray" src="assets/zardosi-spray.webp" alt="" aria-hidden="true">
+        <div class="floral-float dua-spray-wrap" aria-hidden="true" data-parallax="-0.1">
+          <img class="dua-spray" src="assets/zardosi-spray.webp" alt="">
+        </div>
 
         <div class="container dua-box" data-reveal>
-          <img class="dua-lantern" src="assets/fanous-lantern.svg" alt="" aria-hidden="true">
+          <div class="lantern-rig dua-lantern" aria-hidden="true">
+            <span class="lantern-rig__halo"></span>
+            <img src="assets/fanous-lantern.svg" alt="">
+          </div>
           <p class="label-quiet label-quiet--gold">A prayer for the couple</p>
           <h2 class="dua-arabic" id="dua-title" lang="ar" dir="rtl">
             بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
@@ -312,6 +376,9 @@
       </section>
 
     </main>
+
+    <!-- Woven brass diamond seam -->
+    <div class="jaali-seam jaali-seam--gold" aria-hidden="true"></div>
 
     <!-- 7. Warm Editorial Colophon Footer -->
     <footer class="colophon" id="footer">
@@ -336,6 +403,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
-  <script src="script.js?v=9"></script></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
