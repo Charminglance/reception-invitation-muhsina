@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aqheel Ahamed and Muhsina//Reception//EN
+BEGIN:VEVENT
+UID:reception-aqheel-muhsina-20261229@walima
+DTSTAMP:20261225T115000Z
+DTSTART:20261229T053000Z
+DTEND:20261229T090000Z
+SUMMARY:Reception of Aqheel Ahamed & Muhsina
+LOCATION:The Vaz Arena\, Vadapuram\, Nilambur\, Kerala
+DESCRIPTION:Reception at 11:00 am IST\, Tuesday\, 29 December 2026 (20 Rajab 1448 AH).
+END:VEVENT
+END:VCALENDAR

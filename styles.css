@@ -527,7 +527,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .js [data-reveal="draw"].is-in { transform: scaleX(1); }
 
 /* Toast */
-.toast { position: fixed; left: 50%; bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); z-index: 150; max-width: min(92vw, 380px); padding: 11px 24px; clip-path: var(--plaque-clip); background: var(--maroon-void); color: var(--gold-hi); font-family: var(--font-serif); font-style: italic; font-size: 1rem; text-align: center; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: transform 0.35s var(--ease), opacity 0.35s var(--ease); }
+.toast { position: fixed; left: 50%; bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); z-index: 150; width: max-content; max-width: min(92vw, 380px); padding: 11px 24px; clip-path: var(--plaque-clip); background: var(--maroon-void); color: var(--gold-hi); font-family: var(--font-serif); font-style: italic; font-size: 1rem; text-align: center; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: transform 0.35s var(--ease), opacity 0.35s var(--ease); }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 /* Responsive */

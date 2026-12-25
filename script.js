@@ -362,25 +362,25 @@
   }
   tick(); setInterval(tick, 1000);
 
-  /* ---------- ICS Calendar Invite ---------- */
-  function esc(s) { return String(s).replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\r?\n/g, '\\n'); }
+  /* ---------- Open Calendar Directly (No Download Prompt on Chrome) ---------- */
+  var GCAL_URL = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Reception of Aqheel Ahamed & Muhsina')
+    + '&dates=20261229T053000Z%2F20261229T090000Z'
+    + '&details=' + encodeURIComponent('Reception at 11:00 am IST, Tuesday, 29 December 2026 (20 Rajab 1448 AH).')
+    + '&location=' + encodeURIComponent('The Vaz Arena, Vadapuram, Nilambur, Kerala');
+  var isIOSSafari = /iP(ad|hone|od)/.test(navigator.userAgent)
+    && /Safari/.test(navigator.userAgent)
+    && !/(CriOS|FxiOS|EdgiOS|OPiOS)/.test(navigator.userAgent);
+
   document.querySelectorAll('[data-ics]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-      var lines = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Aqheel Ahamed and Muhsina//Reception//EN',
-        'BEGIN:VEVENT', 'UID:reception-aqheel-muhsina-20261229@walima', 'DTSTAMP:' + stamp,
-        'DTSTART:20261229T053000Z', 'DTEND:20261229T090000Z',
-        'SUMMARY:' + esc('Reception of Aqheel Ahamed & Muhsina'),
-        'LOCATION:' + esc('The Vaz Arena, Vadapuram, Nilambur, Kerala'),
-        'DESCRIPTION:' + esc('Reception at 11:00 am IST, Tuesday, 29 December 2026 (20 Rajab 1448 AH).'),
-        'END:VEVENT', 'END:VCALENDAR'
-      ];
-      var url = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }));
-      var a = document.createElement('a'); a.href = url; a.download = 'reception-aqheel-muhsina-29-dec-2026.ics';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      toast('Calendar invite downloaded.');
+      if (isIOSSafari) {
+        location.href = 'event.ics';
+        toast('Opening Calendar…');
+      } else {
+        window.open(GCAL_URL, '_blank', 'noopener');
+        toast('Opening Google Calendar…');
+      }
     });
   });
 
