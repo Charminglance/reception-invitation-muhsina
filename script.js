@@ -88,7 +88,7 @@
   /* ---------- Soft Chandelier Bokeh & Velvety Petals ---------- */
   var canvas = document.getElementById('ambientCanvas');
   var ctx = canvas && !reduceMotion ? canvas.getContext('2d') : null;
-  var vw = innerWidth, vh = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  var vw = innerWidth, vh = innerHeight, dpr = Math.min(devicePixelRatio || 1, vw < 640 ? 1.5 : 2);
   var motes = [];
   var wind = 0;
 
@@ -144,6 +144,7 @@
   var t = 0;
   function render() {
     if (!ctx) return;
+    if (document.hidden) { requestAnimationFrame(render); return; }
     t++;
     wind *= 0.92;
     ctx.clearRect(0, 0, vw, vh);
@@ -192,7 +193,7 @@
 
   if (ctx) {
     resize();
-    for (var k = 0; k < (vw < 640 ? 20 : 30); k++) motes.push(makeMote(true));
+    for (var k = 0; k < (vw < 640 ? 14 : 28); k++) motes.push(makeMote(true));
     addEventListener('resize', resize);
     requestAnimationFrame(render);
   }
@@ -279,7 +280,7 @@
           el.style.setProperty('--pr', pr.toFixed(2) + 'deg');
         }
       }
-      if (wheel) wheel.style.setProperty('--wheel-deg', (y * 0.1).toFixed(2) + 'deg');
+      if (wheel) wheel.style.transform = 'rotate(' + (y * 0.1).toFixed(2) + 'deg)';
     }
   }
 
@@ -322,14 +323,26 @@
     seconds: document.querySelector('[data-unit="seconds"]')
   };
   var prev = {};
+  var scrolling = false;
+  var scrollIdleTimer = null;
+  addEventListener('scroll', function () {
+    scrolling = true;
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(function () { scrolling = false; }, 160);
+  }, { passive: true });
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function setU(k, v) {
     var el = units[k]; if (!el) return;
     var s = pad(v);
     if (prev[k] !== s) {
       el.textContent = s;
-      if (prev[k] !== undefined && !reduceMotion) {
-        el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick');
+      /* Use compositor-only WAAPI instead of void offsetWidth reflow,
+         and skip animating mid-scroll so iOS momentum never hitches. */
+      if (prev[k] !== undefined && !reduceMotion && !scrolling && el.animate) {
+        el.animate(
+          [{ opacity: 0.45, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
       }
       prev[k] = s;
     }

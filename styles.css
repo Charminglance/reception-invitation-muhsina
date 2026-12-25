@@ -41,6 +41,7 @@ body {
   font-size: 1rem;
   line-height: 1.62;
   overflow-x: clip;
+  touch-action: pan-y;
   -webkit-font-smoothing: antialiased;
 }
 body.is-locked { overflow: hidden; height: 100dvh; }
@@ -155,17 +156,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lantern img { position: relative; z-index: 2; width: 100%; height: auto; filter: drop-shadow(0 16px 24px rgba(18, 1, 5, 0.45)); }
 .lantern__halo {
   position: absolute;
-  left: 50%;
-  top: 56%;
-  width: 220%;
+  left: -60%;
+  right: -60%;
+  top: 6%;
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  margin-inline: auto;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 222, 130, 0.48) 0%, rgba(226, 160, 52, 0.16) 44%, transparent 72%);
   animation: candle 2.8s ease-in-out infinite alternate;
   z-index: 1;
 }
-@keyframes candle { 0% { opacity: 0.56; transform: translate(-50%, -50%) scale(0.88); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.95); } }
+@keyframes candle { 0% { opacity: 0.56; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0.72; transform: scale(0.95); } }
 @keyframes swingL { from { transform: rotate(-10deg); } to { transform: rotate(9deg); } }
 @keyframes swingR { from { transform: rotate(9deg); } to { transform: rotate(-9.5deg); } }
 @keyframes swingC { from { transform: rotate(-8.5deg); } to { transform: rotate(8.5deg); } }
@@ -263,7 +264,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
+  overflow: clip;
   padding: clamp(4.2rem, 8vw, 5.5rem) clamp(1.4rem, 5vw, 3rem) clamp(5.5rem, 9vw, 6.8rem);
   text-align: center;
   color: var(--silk);
@@ -341,7 +342,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: relative;
   padding: clamp(3.4rem, 6vw, 5.2rem) 0;
   background: radial-gradient(720px 440px at 50% 45%, var(--silk-light) 0%, var(--silk) 100%);
-  overflow: hidden;
+  overflow: clip;
   text-align: center;
 }
 .embroidery { position: absolute; width: clamp(104px, 24vw, 196px); pointer-events: none; opacity: 0.92; z-index: 1; transform: translate3d(0, var(--py, 0px), 0) rotate(var(--pr, 0deg)); will-change: transform; }
@@ -378,7 +379,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: radial-gradient(760px 460px at 50% 42%, var(--maroon) 0%, var(--maroon-deep) 56%, var(--maroon-void) 100%);
   color: var(--silk);
   text-align: center;
-  overflow: hidden;
+  overflow: clip;
 }
 .venue__lattice {
   position: absolute;
@@ -409,28 +410,68 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .countdown {
   position: relative;
-  padding: clamp(2.8rem, 5vw, 4.6rem) 0;
+  padding: clamp(3rem, 5.5vw, 4.8rem) 0;
   background: radial-gradient(640px 380px at 50% 50%, var(--silk-light) 0%, var(--silk) 100%);
   text-align: center;
-  overflow: hidden;
+  overflow: clip;
+  contain: layout style;
 }
 .astrolabe {
   position: relative;
-  width: clamp(308px, 84vw, 424px);
+  width: clamp(304px, 82vw, 420px);
+  height: clamp(304px, 82vw, 420px);
   aspect-ratio: 1;
   margin-inline: auto;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.astrolabe__wheel { position: absolute; left: 50%; top: 50%; width: 108%; max-width: none; transform: translate(-50%, -50%) rotate(var(--wheel-deg, 0deg)); opacity: 0.85; will-change: transform; }
-.astrolabe__wreath { position: absolute; left: 50%; top: 50%; width: 98%; max-width: none; transform: translate(-50%, -50%); animation: spinCentered 48s linear infinite reverse; filter: drop-shadow(0 12px 22px rgba(74, 7, 20, 0.16)); }
-@keyframes spinCentered { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+.astrolabe::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 238, 0.92) 48%, rgba(201, 150, 59, 0.08) 68%, transparent 74%);
+  pointer-events: none;
+  z-index: 0;
+}
+/* Use exact symmetric insets instead of left:50%/top:50% + translate(-50%,-50%)
+   so iOS WebKit never offsets spinning layers vertically. */
+.astrolabe__wheel {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  max-width: none;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  transform: rotate(var(--wheel-deg, 0deg));
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.astrolabe__wreath {
+  position: absolute;
+  inset: 1%;
+  width: 98%;
+  height: 98%;
+  max-width: none;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  animation: spin 48s linear infinite reverse;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
 
 .astrolabe__face { position: relative; z-index: 3; width: 58%; text-align: center; }
 .astrolabe__readout { margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 4px; }
 .astrolabe__readout strong { display: block; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.76rem, 4.8vw, 2.55rem); line-height: 0.94; color: var(--maroon-deep); font-variant-numeric: lining-nums tabular-nums; }
-.astrolabe__readout strong.is-tick { animation: tickDrop 0.25s var(--ease); }
-@keyframes tickDrop { 0% { opacity: 0.25; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
 .astrolabe__readout span { display: block; margin-top: 2px; font-family: var(--font-serif); font-style: italic; font-size: 0.88rem; color: var(--gold-dark); }
 .countdown-done { margin-top: 8px; font-family: var(--font-script); font-size: 2.1rem; color: var(--maroon); }
 .countdown__note { margin-top: 18px; font-family: var(--font-serif); font-style: italic; font-size: 1.04rem; color: var(--ink-soft); }
@@ -496,8 +537,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 @media (max-width: 600px) {
+  .grain { display: none; }
   .sound-btn { right: 0.9rem; bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px)); padding: 0; width: 44px; height: 44px; justify-content: center; }
   .sound-btn #musicToggleLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+@media (pointer: coarse) {
+  .grain { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
