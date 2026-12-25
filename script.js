@@ -243,7 +243,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); obs.unobserve(en.target); }
       });
-    }, { threshold: 0.05 });
+    }, { threshold: 0.02, rootMargin: '0px 0px 80px 0px' });
     reveals.forEach(function (el) { obs.observe(el); });
   }
 
