@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
   <script>document.documentElement.classList.add('js');</script>
   <noscript><style>.foyer{display:none!important}body.is-locked{overflow:auto!important}[data-enter],[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -175,42 +175,29 @@
       <!-- Scalloped palace arch crest into deep wine-maroon venue hall -->
       <div class="seam seam--arch-up" aria-hidden="true"></div>
 
-      <!-- 3. Venue & Time (Monumental typographic date + clean brass-framed live map) -->
+      <!-- 3. Venue & Time (Monumental typographic date + directions actions) -->
       <section class="venue" id="venue" aria-labelledby="venue-title">
         <div class="venue__lattice" aria-hidden="true"></div>
-        <div class="wrap venue__grid">
-          <div class="venue__copy">
-            <div class="venue__dateline" data-reveal="bloom">
-              <span class="venue__day">29</span>
-              <div class="venue__date-meta">
-                <strong>December 2026</strong>
-                <span>Tuesday, 20 Rajab 1448 AH</span>
-                <em>Time of ceremony: 11:00 am</em>
-              </div>
-            </div>
-
-            <div class="venue__rule" aria-hidden="true" data-reveal="draw" style="--d:90ms"></div>
-
-            <p class="eyeline eyeline--gold" data-reveal="rise" style="--d:110ms">Venue</p>
-            <h2 class="venue__name" id="venue-title" data-reveal="rise" style="--d:150ms">The Vaz Arena</h2>
-            <p class="venue__loc" data-reveal="rise" style="--d:190ms">Vadapuram, Nilambur</p>
-
-            <div class="venue__actions" data-reveal="rise" style="--d:230ms">
-              <a class="plaque plaque--gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Vaz%20Arena%2C%20Vadapuram%2C%20Nilambur"><span>Get directions</span></a>
-              <button class="plaque plaque--outline-light" type="button" data-ics><span>Add to calendar</span></button>
-              <button class="plaque plaque--outline-light" type="button" data-copy-venue><span>Copy address</span></button>
+        <div class="wrap venue__inner">
+          <div class="venue__dateline" data-reveal="bloom">
+            <span class="venue__day">29</span>
+            <div class="venue__date-meta">
+              <strong>December 2026</strong>
+              <span>Tuesday, 20 Rajab 1448 AH</span>
+              <em>Time of ceremony: 11:00 am</em>
             </div>
           </div>
 
-          <div class="venue__map" data-reveal="bloom" style="--d:180ms">
-            <div class="venue__map-inner">
-              <iframe
-                title="Map showing The Vaz Arena, Vadapuram, Nilambur"
-                src="https://www.google.com/maps?q=The%20Vaz%20Arena%2C%20Vadapuram%2C%20Nilambur&output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen></iframe>
-            </div>
+          <div class="venue__rule" aria-hidden="true" data-reveal="draw" style="--d:90ms"></div>
+
+          <p class="eyeline eyeline--gold" data-reveal="rise" style="--d:110ms">Venue</p>
+          <h2 class="venue__name" id="venue-title" data-reveal="rise" style="--d:150ms">The Vaz Arena</h2>
+          <p class="venue__loc" data-reveal="rise" style="--d:190ms">Vadapuram, Nilambur</p>
+
+          <div class="venue__actions" data-reveal="rise" style="--d:230ms">
+            <a class="plaque plaque--gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Vaz%20Arena%2C%20Vadapuram%2C%20Nilambur"><span>Get directions</span></a>
+            <button class="plaque plaque--outline-light" type="button" data-ics><span>Add to calendar</span></button>
+            <button class="plaque plaque--outline-light" type="button" data-copy-venue><span>Copy address</span></button>
           </div>
         </div>
       </section>
