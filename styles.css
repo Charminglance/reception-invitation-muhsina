@@ -605,41 +605,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
    2. Illuminated Manuscript Verse Spread
    ===================================================================== */
 
-.manuscript {
-  position: relative;
-  padding: clamp(2.6rem, 5vw, 4.4rem) clamp(1.25rem, 5vw, 3rem);
-  background: radial-gradient(640px 380px at 50% 50%, var(--silk-light) 0%, var(--silk) 100%);
-  overflow: hidden;
-}
-.manuscript-corner { position: absolute; width: clamp(92px, 16vw, 178px); pointer-events: none; z-index: 1; }
-.manuscript-corner--tl { top: 4px; left: 4px; }
-.manuscript-corner--br { bottom: 4px; right: 4px; }
-.manuscript-corner--br img { transform: scale(-1, -1); }
-
-.manuscript__sheet {
-  position: relative;
-  z-index: 2;
-  max-width: 780px;
-  margin-inline: auto;
-  text-align: center;
-  padding: clamp(1.7rem, 3.8vw, 2.5rem) clamp(1.2rem, 4vw, 3rem);
-  border-radius: 26px;
-  background: rgba(252, 247, 235, 0.94);
-  border: 1px solid var(--line-gold);
-  box-shadow: 0 24px 50px -26px var(--elev-warm), inset 0 0 0 5px var(--silk-light), inset 0 0 0 6px var(--line-gold-soft);
-  will-change: transform;
-  transform: translate3d(0, var(--py, 0px), 0);
-}
-.manuscript__ref { font-family: var(--font-serif); font-style: italic; font-size: 1.04rem; color: var(--brass-dark); }
-.manuscript__arabic { margin-top: 10px; font-family: var(--font-arabic); font-size: clamp(1.52rem, 4vw, 2.3rem); line-height: 2; color: var(--maroon-deep); }
-.manuscript__divider { width: min(68%, 240px); margin: 12px auto; filter: drop-shadow(0 6px 10px var(--elev-warm)); }
-.manuscript__translation { max-width: 46ch; margin-inline: auto; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.06rem, 2.2vw, 1.3rem); line-height: 1.62; color: var(--ink-soft); }
-
 /* =====================================================================
-   3. Soft-Arched Family Plaques (tighter mobile rhythm!)
+   2. Soft-Arched Family Plaques (tighter mobile rhythm!)
    ===================================================================== */
 
-.houses { padding-top: clamp(2.6rem, 5vw, 4.4rem); background: var(--silk); }
+.houses { padding-top: clamp(2.6rem, 5vw, 4.4rem); background: var(--silk-light); }
 .houses__intro { text-align: center; margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
 
 .houses__grid {
@@ -769,31 +739,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .countdown-done { margin-top: 16px; font-family: var(--font-script); font-size: 2.6rem; color: var(--maroon); }
 .countdown__note { margin-top: 16px; font-family: var(--font-serif); font-style: italic; font-size: 1.02rem; color: var(--ink-soft); }
 
-/* =====================================================================
-   6. Candlelight Blessing Sanctuary
-   ===================================================================== */
-
-.dua-sanctuary {
-  position: relative;
-  padding: clamp(2.8rem, 5.2vw, 4.8rem) 0 clamp(3.2rem, 5.6vw, 5rem);
-  background: radial-gradient(640px 420px at 50% 44%, var(--maroon-lit) 0%, var(--maroon-deep) 58%, var(--maroon-void) 100%);
-  color: var(--silk);
-  text-align: center;
-  overflow: hidden;
-}
-.dua-arch-halo { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: min(90vw, 440px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 224, 140, 0.22) 0%, transparent 68%); pointer-events: none; }
-.dua-spray-wrap { position: absolute; bottom: -16px; left: 50%; width: min(94%, 620px); transform: translate3d(-50%, var(--py, 0px), 0); pointer-events: none; opacity: 0.4; }
-.dua-spray { width: 100%; max-width: none; }
-.dua-box { max-width: 720px; margin-inline: auto; position: relative; z-index: 2; }
-.dua-lantern { width: 52px; margin: 0 auto 8px; animation: swingFoyer 3.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-.dua-arabic { margin-top: 8px; font-family: var(--font-arabic); font-weight: 400; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 2; color: var(--silk); }
-.dua-meaning { max-width: 46ch; margin: 8px auto 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.04rem, 2.1vw, 1.24rem); color: var(--on-dark); }
+/* Seamless match between #families light silk background and top of arch frieze */
+.houses .arch-frieze--to-maroon { background-color: var(--silk-light); }
 
 /* =====================================================================
-   7. Editorial Colophon Footer
+   5. Editorial Colophon Footer
    ===================================================================== */
 
-.colophon { padding: clamp(2.6rem, 4.8vw, 3.8rem) 0 clamp(3.8rem, 4.8vw, 3.2rem); background: var(--maroon-void); color: var(--silk); }
+.colophon { padding: clamp(2.6rem, 4.8vw, 3.8rem) 0 clamp(3.8rem, 4.8vw, 3.2rem); background: linear-gradient(180deg, var(--maroon-deep) 0%, var(--maroon-void) 100%); color: var(--silk); }
 .colophon__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.6rem, 4vw, 3.6rem); align-items: end; }
 .colophon__mono { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3.2rem); color: var(--brass-hi); line-height: 1; letter-spacing: 0.06em; }
 .colophon__mono em { font-family: var(--font-serif); font-style: italic; font-size: 1.08em; padding: 0 0.08em; color: var(--silk); }
@@ -940,8 +893,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .sharing-strip__names { flex-direction: column; gap: 4px; }
   .jharokha__lantern--l { left: -8px; width: 52px; top: -54px; }
   .jharokha__lantern--r { right: -8px; width: 44px; top: -38px; }
-  .manuscript-corner { width: 88px; opacity: 0.85; }
-  .manuscript__sheet { padding: 2rem 1.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
